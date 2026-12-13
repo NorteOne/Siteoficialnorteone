@@ -44,6 +44,16 @@ const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
+function newSubmissionId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  // HTTP loopback/LAN previews may expose getRandomValues, but not randomUUID.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
+
 export function ContactForm() {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [values, setValues] = useState(initialValues);
@@ -54,6 +64,7 @@ export function ContactForm() {
   const successRef = useRef<HTMLHeadingElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
   const inFlight = useRef(false);
+  const submissionRef = useRef<string | null>(null);
   const started = useRef(false);
 
   function recordStart() {
@@ -89,6 +100,7 @@ export function ContactForm() {
     value: (typeof initialValues)[Field]
   ) {
     if (field !== "website" && !values.website) recordStart();
+    if (values[field] !== value) submissionRef.current = null;
     setValues((current) => ({ ...current, [field]: value }));
     if (errors[field]) {
       setErrors((current) => ({ ...current, [field]: undefined }));
@@ -129,10 +141,12 @@ export function ContactForm() {
     const timeout = window.setTimeout(() => controller.abort(), 20_000);
 
     try {
+      const id = submissionRef.current ?? newSubmissionId();
+      submissionRef.current = id;
       const response = await fetch("/api/contact", {
         method: "POST",
         signal: controller.signal,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Site-Submission-Id": id },
         body: JSON.stringify(result.data),
       });
       const data = (await response.json()) as {
@@ -162,6 +176,7 @@ export function ContactForm() {
       }
 
       if (measure) trackCommercial("contact_form_accepted");
+      submissionRef.current = null;
       setStatus("success");
       setValues(initialValues);
     } catch {

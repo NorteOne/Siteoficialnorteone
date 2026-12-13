@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { registerHooks } from "node:module";
 import { afterEach, beforeEach, mock, test } from "node:test";
 
@@ -41,7 +42,7 @@ function request(body = lead, headers = {}) {
 }
 
 beforeEach(() => {
-  delete process.env.SITE04_LOCAL_PREVIEW;
+  for (const key of ["SITE04_LOCAL_PREVIEW", "SITE_LEAD_ENABLED", "SITE_LEAD_ENDPOINT", "SITE_LEAD_HMAC_SECRET"]) delete process.env[key];
   process.env.RESEND_API_KEY = "local-test-key";
   process.env.CONTACT_EMAIL_TO = "qa@example.invalid";
   // Fail closed: no test can contact Resend or any real receiving channel.
@@ -53,7 +54,7 @@ beforeEach(() => {
 
 afterEach(() => {
   mock.restoreAll();
-  for (const key of ["RESEND_API_KEY", "CONTACT_EMAIL_TO", "SITE04_LOCAL_PREVIEW"]) {
+  for (const key of ["RESEND_API_KEY", "CONTACT_EMAIL_TO", "SITE04_LOCAL_PREVIEW", "SITE_LEAD_ENABLED", "SITE_LEAD_ENDPOINT", "SITE_LEAD_HMAC_SECRET"]) {
     if (previousEnv[key] === undefined) delete process.env[key];
     else process.env[key] = previousEnv[key];
   }
@@ -232,4 +233,91 @@ test("private preview never forwards a valid contact even with credentials prese
   assert.equal(response.status, 503);
   assert.equal((await response.json()).ok, false);
   assert.equal(globalThis.fetch.mock.callCount(), 0);
+});
+
+const qaId = "10000000-0000-4000-8000-000000000001";
+const qaEndpoint = "https://aaaaaaaaaaaaaaaaaaaa.supabase.co/functions/v1/site-lead-intake";
+const qaSecret = "f".repeat(64);
+function enableCrm() {
+  process.env.SITE_LEAD_ENABLED = "1";
+  process.env.SITE_LEAD_ENDPOINT = qaEndpoint;
+  process.env.SITE_LEAD_HMAC_SECRET = qaSecret;
+}
+const idHeader = { "X-Site-Submission-Id": qaId };
+
+test("signed CRM submission and Resend notification share an id; retry creates no second notification", async () => {
+  enableCrm();
+  const receipts = new Set();
+  const paths = [];
+  globalThis.fetch.mock.mockImplementation(async (url, options) => {
+    paths.push(url);
+    assert.equal(options.redirect, "error");
+    if (url === qaEndpoint) {
+      const ts = options.headers["X-Site-Lead-Ts"];
+      const expected = createHmac("sha256", qaSecret).update(ts + "." + options.body).digest("hex");
+      assert.equal(options.headers["X-Site-Lead-Signature"], expected);
+      const payload = JSON.parse(options.body);
+      assert.deepEqual(Object.keys(payload).sort(), ["challenge", "company", "consent", "email", "name", "submissionId", "whatsapp"]);
+      assert.equal(payload.submissionId, qaId);
+      if (receipts.has(payload.submissionId)) return Response.json({ outcome: "duplicate" }, { status: 200 });
+      receipts.add(payload.submissionId);
+      return Response.json({ outcome: "accepted" }, { status: 201 });
+    }
+    assert.equal(url, "https://api.resend.com/emails");
+    assert.equal(options.headers["Idempotency-Key"], "norteone-site/" + qaId);
+    assert.ok(JSON.parse(options.body).text.includes(qaId));
+    return Response.json({ id: "synthetic-email" });
+  });
+  for (const input of [request(lead, idHeader), request(lead, idHeader)]) assert.equal((await POST(input)).status, 200);
+  assert.equal(receipts.size, 1);
+  assert.deepEqual(paths, [qaEndpoint, "https://api.resend.com/emails", qaEndpoint]);
+});
+
+test("CRM failure falls back to a verifiable email receipt; both failed does not return success", async () => {
+  enableCrm();
+  let emailOk = true;
+  globalThis.fetch.mock.mockImplementation(async (url) => {
+    if (url === qaEndpoint) throw new DOMException("private details", "TimeoutError");
+    return emailOk ? Response.json({ id: "fallback-local" }) : Response.json({ error: "private" }, { status: 503 });
+  });
+  assert.deepEqual(await (await POST(request(lead, idHeader))).json(), { ok: true });
+  emailOk = false;
+  const failed = await POST(request(lead, idHeader));
+  assert.equal(failed.status, 502);
+  assert.equal((await failed.json()).ok, false);
+});
+
+test("CRM acceptance (including manual review) is sufficient if email fails or is unconfigured", async () => {
+  enableCrm();
+  for (const outcome of ["accepted", "needs_review"]) {
+    globalThis.fetch.mock.mockImplementation(async (url) => url === qaEndpoint
+      ? Response.json({ outcome }, { status: 201 }) : new Response(null, { status: 503 }));
+    assert.equal((await POST(request(lead, idHeader))).status, 200);
+  }
+  delete process.env.RESEND_API_KEY;
+  const invoked = globalThis.fetch.mock.callCount();
+  assert.equal((await POST(request(lead, idHeader))).status, 200);
+  assert.equal(globalThis.fetch.mock.callCount(), invoked + 1);
+});
+
+test("conflicting UUID, unsuitable CRM URL and private preview fail closed", async () => {
+  enableCrm();
+  globalThis.fetch.mock.mockImplementation(async (url) => {
+    assert.equal(url, qaEndpoint);
+    return Response.json({ outcome: "conflict" }, { status: 409 });
+  });
+  assert.equal((await POST(request(lead, idHeader))).status, 409);
+  assert.equal((await POST(request(lead, { "X-Site-Submission-Id": "invalid" }))).status, 400);
+  process.env.SITE04_LOCAL_PREVIEW = "1";
+  assert.equal((await POST(request(lead, idHeader))).status, 503);
+  assert.equal(globalThis.fetch.mock.callCount(), 1);
+  delete process.env.SITE04_LOCAL_PREVIEW;
+  process.env.SITE_LEAD_ENDPOINT = "https://outside.example.invalid/functions/v1/site-lead-intake";
+  globalThis.fetch.mock.mockImplementation(async (url, opts) => {
+    assert.equal(url, "https://api.resend.com/emails");
+    assert.equal(opts.headers["X-Site-Lead-Signature"], undefined);
+    return Response.json({ id: "fallback" });
+  });
+  assert.equal((await POST(request(lead, idHeader))).status, 200);
+  assert.equal(globalThis.fetch.mock.callCount(), 2);
 });
