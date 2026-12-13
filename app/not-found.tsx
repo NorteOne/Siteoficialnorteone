@@ -3,15 +3,15 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[60vh] items-center bg-off-white py-20">
+    <section className="flex min-h-[60vh] items-center gold-page py-20">
       <Container narrow className="text-center">
-        <p className="text-sm font-semibold uppercase text-cobre-ink">
+        <p className="gold-kicker">
           Erro 404
         </p>
-        <h1 className="mt-3 text-3xl font-semibold text-azul-profundo sm:text-4xl">
+        <h1 className="mt-3 mx-auto text-3xl font-semibold text-off-white sm:text-4xl">
           Esta página não foi encontrada.
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-base text-cinza-pedra">
+        <p className="mx-auto mt-4 max-w-md text-base text-azul-nevoa">
           O conteúdo que você procura pode ter mudado de endereço. Volte para
           a página inicial ou fale diretamente com a Norte One.
         </p>
@@ -19,7 +19,7 @@ export default function NotFound() {
           <Button href="/" variant="primary" size="lg">
             Voltar ao início
           </Button>
-          <Button href="/contato" variant="secondary" size="lg">
+          <Button href="/contato" variant="ghost" size="lg">
             Falar com a Norte One
           </Button>
         </div>

@@ -1,0 +1,114 @@
+/* Cinematic Gold V6: a responsive editorial scale for content, not chrome.
+   IDs are only used as stable scoping hooks so local route CSS can keep its layout. */
+#conteudo-principal {
+  --editorial-title-home: clamp(2rem, calc(1.83rem + .88vw), 2.375rem);
+  --editorial-title-page: clamp(1.75rem, calc(1.45rem + 1.46vw), 2.125rem);
+  --editorial-title-section: clamp(1.5rem, calc(1.33rem + .85vw), 1.75rem);
+  --editorial-title-item: clamp(1.125rem, calc(1.02rem + .5vw), 1.3125rem);
+  --editorial-title-step: clamp(1.0625rem, calc(1rem + .36vw), 1.1875rem);
+  --editorial-title-legal: clamp(1.375rem, calc(1.22rem + .78vw), 1.625rem);
+  --editorial-body: clamp(1rem, calc(.96rem + .2vw), 1.0625rem);
+
+  --type-size-hero: var(--editorial-title-home);
+  --type-size-page-title: var(--editorial-title-page);
+  --type-size-section-title: var(--editorial-title-section);
+  --type-size-item-title: var(--editorial-title-item);
+  --type-size-lead: var(--editorial-body);
+}
+
+@media (min-width: 40rem) {
+  #conteudo-principal {
+    --editorial-title-home: clamp(2.5rem, calc(1.28rem + 3.06vw), 3rem);
+    --editorial-title-page: clamp(2.125rem, calc(1.2rem + 2.3vw), 2.5rem);
+    --editorial-title-section: clamp(1.75rem, calc(1.18rem + 1.43vw), 2rem);
+    --editorial-title-item: clamp(1.25rem, calc(1.08rem + .44vw), 1.375rem);
+    --editorial-title-step: clamp(1.125rem, calc(1.02rem + .3vw), 1.25rem);
+    --editorial-title-legal: clamp(1.625rem, calc(1.28rem + .87vw), 1.875rem);
+  }
+}
+
+@media (min-width: 56.25rem) {
+  #conteudo-principal {
+    --editorial-title-home: clamp(3rem, calc(1.875rem + 2vw), 3.75rem);
+    --editorial-title-page: clamp(2.5rem, calc(1.7rem + 1.42vw), 3rem);
+    --editorial-title-section: clamp(2rem, calc(1.32rem + 1.2vw), 2.375rem);
+    --editorial-title-item: clamp(1.25rem, calc(1.02rem + .48vw), 1.5rem);
+    --editorial-title-step: clamp(1.125rem, calc(.98rem + .36vw), 1.375rem);
+    --editorial-title-legal: clamp(1.75rem, calc(1.35rem + .73vw), 2rem);
+    --editorial-body: clamp(1.0625rem, calc(.96rem + .19vw), 1.125rem);
+  }
+}
+
+#conteudo-principal h1 {
+  font-size: var(--editorial-title-page);
+  font-weight: 600;
+  line-height: 1.105;
+  letter-spacing: -.041em;
+  max-inline-size: 21ch;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+#conteudo-principal #gold-home-heading {
+  font-size: var(--editorial-title-home);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  max-inline-size: 22ch;
+}
+
+/* Numbered sections are displays. Eyebrow H2s, subordinate blocks and
+   focus styles are deliberately left at their existing roles. */
+#conteudo-principal h2:is([id], .type-section-title, .cine-display, .practice-display, .ctx-display):not(.type-item-title) {
+  font-size: var(--editorial-title-section);
+  font-weight: 600;
+  line-height: 1.165;
+  letter-spacing: -.034em;
+  overflow-wrap: break-word;
+}
+
+#conteudo-principal h2:is(.cine-display, .practice-display, .ctx-display),
+#conteudo-principal :is([aria-labelledby="metodologia-heading"], [aria-labelledby="criterios-heading"], [aria-labelledby="metodo-contato"], [aria-labelledby="origem-heading"], [aria-labelledby="visao-heading"], [aria-labelledby="responsabilidade-heading"], [aria-labelledby="construcao-heading"]) h2 {
+  max-inline-size: 24ch;
+}
+
+#conteudo-principal :is(h3, h2.type-item-title) {
+  font-size: var(--editorial-title-item);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -.02em;
+  overflow-wrap: break-word;
+}
+
+/* Substeps and support headings stay subordinate to the section above. */
+#conteudo-principal :is(h4, .practice-formula h3) {
+  font-size: var(--editorial-title-step);
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: -.014em;
+}
+
+#conteudo-principal [aria-label="Texto da política"] h2 {
+  font-size: var(--editorial-title-legal);
+  line-height: 1.2;
+}
+
+/* Only prose/lead roles, not metadata, navigation, figures or form controls. */
+#conteudo-principal :is(h1 + p, .type-lead, .cine-lead, .ctx-lead, .practice-lead, .practice-note, .ctx-body) {
+  font-size: var(--editorial-body);
+  line-height: 1.62;
+}
+
+/* Preserve the folio/wordmark idea, but keep it below the cover title. */
+#conteudo-principal :is(.cine-index-spread strong, .cine-place-mark strong) {
+  font-size: clamp(1.9rem, calc(1.22rem + 2.35vw), 3.375rem);
+  font-weight: 600;
+  line-height: 1.075;
+  letter-spacing: -.044em;
+}
+
+#conteudo-principal .ctx-folio {
+  font-size: clamp(1.65rem, calc(1.15rem + 1.86vw), 2.75rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+}

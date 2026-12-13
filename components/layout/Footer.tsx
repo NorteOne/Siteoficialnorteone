@@ -5,7 +5,7 @@ import { footerNav, getWhatsAppLink, siteConfig } from "@/lib/site-config";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border-on-dark)] bg-azul-noturno text-off-white">
+    <footer className="border-t border-[var(--color-border-on-dark)] bg-azul-noturno text-off-white gold-footer">
       <Container className="pb-20 pt-14 sm:pb-16 sm:pt-16 lg:pb-12 lg:pt-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-7">
@@ -17,6 +17,7 @@ export function Footer() {
               sizes="(min-width: 640px) 117px, 104px"
               className="h-8 w-auto sm:h-9"
             />
+            <p className="mt-5 max-w-xs text-sm leading-6 text-azul-nevoa">Estratégia e tecnologia para resolver problemas reais de operação. Sinop, Mato Grosso.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-5 lg:self-start">

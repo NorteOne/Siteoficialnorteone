@@ -1,281 +1,148 @@
 import type { Metadata } from "next";
+import { socialImage, socialLocale } from "@/app/social-metadata";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
+import styles from "./sobre.module.css";
 
-const pageTitle = "Sobre: negócio, tecnologia e execução";
+const pageTitle = "A Norte One | Tecnologia empresarial em Sinop, MT";
 const pageDescription =
-  "Conheça a Norte One: análise da operação, software e automação com participação direta do fundador, do diagnóstico às principais decisões e à execução.";
+  "Conheça a Norte One, empresa de tecnologia empresarial de Sinop, Mato Grosso, que reúne estratégia, processos e tecnologia para responder a desafios de diferentes setores.";
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: "/sobre" },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: "/sobre",
-    title: `Norte One — ${pageTitle}`,
+    title: pageTitle,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — soluções para empresas funcionarem melhor",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Norte One — ${pageTitle}`,
+    title: pageTitle,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
 const companyPrinciples = [
   {
-    title: "Prioridades ligadas ao negócio",
-    description:
-      "Avaliamos onde o gargalo consome tempo, limita capacidade ou compromete atendimento. Essa leitura orienta o escopo e o investimento.",
+    title: "O negócio define a prioridade",
+    description: "O investimento deve responder a um problema concreto, com uma razão clara para acontecer agora.",
   },
   {
-    title: "Responsabilidade além da recomendação",
-    description:
-      "A responsabilidade inclui acompanhar as consequências das decisões, participar da execução e ajustar o que ainda não funciona na rotina.",
+    title: "A tecnologia acompanha o contexto",
+    description: "Ferramentas existentes, integrações e soluções próprias são caminhos possíveis, não pontos de partida.",
   },
   {
-    title: "Pragmatismo na resposta",
-    description:
-      "A solução adequada pode reorganizar um processo, aproveitar uma ferramenta existente ou exigir algo próprio. O contexto deve definir o caminho.",
+    title: "O escopo torna a decisão explícita",
+    description: "Entregas, prazos e responsabilidades são definidos na proposta e no contrato. Se houver suporte após a entrega, suas condições também são definidas nesses documentos.",
   },
 ];
 
 export default function SobrePage() {
   return (
-    <>
+    <div className={styles.page}>
       <BreadcrumbJsonLd
         items={[
           { name: "Início", url: siteConfig.url },
-          { name: "Sobre", url: `${siteConfig.url}/sobre` },
+          { name: "A Norte One", url: `${siteConfig.url}/sobre` },
         ]}
       />
 
-      <section
-        className="section-space bg-azul-noturno text-off-white"
-        aria-labelledby="sobre-hero-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-10">
-              <p className="editorial-kicker">
-                Sobre a Norte One
-              </p>
-              <h1
-                id="sobre-hero-heading"
-                className="type-page-title mt-8 max-w-[69rem] text-balance"
-              >
-                Uma empresa que permanece perto do problema.
-              </h1>
-              <p className="type-lead mt-7 max-w-[52rem] text-azul-nevoa/85 sm:mt-8">
-                Combinamos análise de negócio, processos e desenvolvimento de
-                software para eliminar gargalos e criar capacidade na operação.
-                Da prioridade à implementação, com responsabilidade direta.
-              </p>
-            </div>
-
-          </div>
-        </Container>
-      </section>
-
-      <section
-        className="section-space-generous bg-[var(--color-paper)]"
-        aria-labelledby="origem-heading"
-        data-whatsapp-hide
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-7">
-              <p className="editorial-kicker">
-                Por que existimos
-              </p>
-              <h2
-                id="origem-heading"
-                className="type-section-title mt-6 max-w-[57rem] text-balance text-grafite"
-              >
-                Esforço operacional precisa se transformar em resultado.
-              </h2>
-            </div>
-
-            <div className="type-lead max-w-[34rem] space-y-6 text-grafite/75 lg:col-span-5 lg:self-end">
-              <p>
-                Empresas costumam compensar falhas de processo com esforço
-                manual, controles paralelos e conhecimento concentrado. O
-                trabalho continua, mas consome capacidade que poderia apoiar
-                clientes, gestão e crescimento.
-              </p>
-              <p>
-                Trabalhamos nesse intervalo: identificamos a causa, avaliamos
-                alternativas e implementamos a melhoria. Visão consultiva e
-                execução técnica fazem parte da mesma responsabilidade.
-              </p>
-            </div>
-          </div>
-
-        </Container>
-      </section>
-
-      <section
-        className="section-space bg-azul-profundo text-off-white"
-        aria-labelledby="visao-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-9">
-              <p className="editorial-kicker">
-                Como a Norte One trabalha
-              </p>
-              <h2
-                id="visao-heading"
-                className="type-section-title mt-6 max-w-[65rem] text-balance"
-              >
-                Decisões melhores combinam contexto, critério e
-                responsabilidade pela execução.
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-14 border-t border-[var(--color-border-on-dark)] sm:mt-16 lg:mt-20">
-            {companyPrinciples.map((principle) => (
-              <article
-                key={principle.title}
-                className="grid gap-5 border-b border-[var(--color-border-on-dark)] py-8 sm:py-9 lg:grid-cols-12 lg:gap-x-8 lg:py-10"
-              >
-                <h3 className="type-item-title max-w-[32rem] lg:col-span-5">
-                  {principle.title}
-                </h3>
-                <p className="max-w-[42rem] text-sm leading-6 text-azul-nevoa/80 sm:text-base sm:leading-7 lg:col-span-6 lg:col-start-7">
-                  {principle.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section
-        className="section-space-generous bg-[var(--color-paper-deep)]"
-        aria-labelledby="responsabilidade-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-8">
-              <p className="editorial-kicker">
-                Direção e execução
-              </p>
-              <h2
-                id="responsabilidade-heading"
-                className="type-section-title mt-6 max-w-[60rem] text-balance text-grafite"
-              >
-                Quem decide também acompanha a resposta até a prática.
-              </h2>
-            </div>
-            <div className="type-lead max-w-[31rem] space-y-5 self-end text-grafite/70 lg:col-span-4">
-              <p>
-                Os projetos passam diretamente pela direção da Norte One.
-                O diagnóstico e as principais decisões permanecem conectados
-                à implementação.
-              </p>
-              <p>
-                Você conversa com quem entende o problema e acompanha a
-                construção da solução, com acesso e responsabilidade claros.
-              </p>
-            </div>
-          </div>
-
-          <div id="fundador" className="mt-16 grid scroll-mt-2 border-t border-[var(--color-border)] pt-10 sm:mt-20 sm:scroll-mt-5 sm:pt-12 lg:mt-28 lg:grid-cols-12 lg:scroll-mt-8 lg:gap-x-8 lg:pt-16">
-            <div className="lg:col-span-3">
-              <p className="text-xs font-semibold uppercase text-cobre-ink">
-                Quem assume a direção
-              </p>
-            </div>
-
-            <div className="mt-7 lg:col-span-9 lg:col-start-4 lg:mt-0">
-              <div className="grid gap-8 sm:grid-cols-8 sm:items-end sm:gap-10 lg:gap-14">
-                <figure className="sm:col-span-4 lg:col-span-5">
-                  <picture>
-                    <source
-                      media="(max-width: 639px)"
-                      srcSet="/images/founder/fabio-campos-magalhaes-mobile.webp"
-                      type="image/webp"
-                    />
-                    <Image
-                      src="/images/founder/fabio-campos-magalhaes-desktop.webp"
-                      alt="Fábio Campos Magalhães, fundador da Norte One"
-                      width={1254}
-                      height={1254}
-                      sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc((100vw - 104px) / 2), 30rem"
-                      className="editorial-image aspect-[4/5] w-full object-cover sm:aspect-square"
-                    />
-                  </picture>
-                </figure>
-
-                <div className="sm:col-span-4 sm:pb-1 lg:col-span-3">
-                  <h3 className="type-item-title text-grafite">
-                    Fábio Campos Magalhães
-                  </h3>
-                  <p className="mt-2 text-sm font-medium text-cobre-ink sm:text-base">
-                    Fundador da Norte One
-                  </p>
-                  <p className="type-lead mt-7 max-w-[44rem] text-grafite/70">
-                    Participa diretamente do diagnóstico, das decisões de
-                    produto e da execução. Acompanha os projetos e responde
-                    pela direção da empresa e pelas principais escolhas do trabalho.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section
-        className="section-space bg-azul-noturno text-off-white"
-        aria-labelledby="construcao-heading"
-      >
-        <Container>
-          <p className="editorial-kicker">
-            Da decisão à operação
-          </p>
-          <h2
-            id="construcao-heading"
-            className="type-section-title mt-8 max-w-[70rem] text-balance"
-          >
-            Conte o que precisa funcionar melhor na sua operação.
-          </h2>
-
-          <div className="mt-12 grid border-t border-[var(--color-border-on-dark)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8">
-            <p className="type-lead max-w-[41rem] text-azul-nevoa/80 lg:col-span-6">
-              Identificar o gargalo é o início. Nosso trabalho segue pela
-              escolha da resposta, pela implementação e pelo acompanhamento
-              do que mudou na rotina.
+      <section className={styles.hero} aria-labelledby="sobre-hero-heading">
+        <Container className={styles.front}>
+          {/* Preserve inbound references to the former founder section. */}
+          <div id="fundador" className={styles.intro}>
+            <p className={styles.kicker}>A Norte One · Sinop, MT</p>
+            <h1 id="sobre-hero-heading">O negócio orienta <span>a tecnologia.</span></h1>
+            <p>
+              A Norte One é uma empresa de tecnologia empresarial com sede em Sinop, Mato Grosso.
+              Reunimos estratégia, processos e engenharia de software para responder a desafios de negócios de diferentes setores.
             </p>
-            <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:items-start lg:justify-end">
-              <Button
-                href="/contato"
-                size="lg"
-                variant="accent"
-                className="w-full px-5 text-sm min-[375px]:w-auto min-[375px]:px-7 min-[375px]:text-base"
-                data-event="cta_about_click"
-              >
-                {siteConfig.primaryCta}
+          </div>
+
+          <figure className={styles.architecture}>
+            <div className={styles.image}>
+              <Image
+                src="/images/editorial-v7/estrutura-norte-one.webp"
+                alt=""
+                fill
+                preload
+                sizes="(max-width: 799px) calc(100vw - 40px), (max-width: 1399px) 47vw, 650px"
+              />
+            </div>
+            <figcaption>Imagem conceitual gerada · Não representa instalações da Norte One.</figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      <section className={styles.origin} aria-labelledby="origem-heading" data-whatsapp-hide>
+        <Container className={styles.pair}>
+          <div>
+            <p className={styles.kicker}>Visão empresarial</p>
+            <h2 id="origem-heading">Empresas diferentes. A mesma pergunta antes de investir.</h2>
+          </div>
+          <div className={styles.text}>
+            <p>
+              O que precisa mudar para o negócio funcionar melhor? A resposta é diferente no comércio, nos serviços,
+              na saúde, na logística, no campo ou na indústria. Nenhum setor é tratado como se tivesse a mesma operação.
+            </p>
+            <p>
+              Nossa atuação vai da análise da situação à implementação de mudanças em processos e sistemas,
+              conforme o problema e o escopo de cada projeto.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section className={styles.principles} aria-labelledby="visao-heading">
+        <Container className={styles.principleGrid}>
+          <div>
+            <p className={styles.kicker}>Princípios de atuação</p>
+            <h2 id="visao-heading">Discernimento na escolha. Precisão na execução.</h2>
+          </div>
+          <ol className={styles.principleList} role="list">
+            {companyPrinciples.map((principle, index) => (
+              <li key={principle.title}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div><h3>{principle.title}</h3><p>{principle.description}</p></div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className={styles.close} aria-labelledby="construcao-heading">
+        <Container className={styles.pair}>
+          <div>
+            <p className={styles.kicker}>Presença no norte de Mato Grosso</p>
+            <h2 id="construcao-heading">A Norte One é de Sinop.</h2>
+          </div>
+          <div className={styles.text}>
+            <p>
+              Nossa sede está em uma região onde comércio, serviços, agronegócio e logística convivem.
+              Essa diversidade é um ponto de partida para entender operações, não um limite de atuação.
+            </p>
+            <div className={styles.actions}>
+              <Link href="/como-trabalhamos" className={styles.approach}>
+                Conhecer a abordagem <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+              <Button href="/contato" size="lg" variant="accent" data-event="cta_about_click">
+                Falar com a Norte One
               </Button>
             </div>
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

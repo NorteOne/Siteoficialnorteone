@@ -41,6 +41,7 @@ function request(body = lead, headers = {}) {
 }
 
 beforeEach(() => {
+  delete process.env.SITE04_LOCAL_PREVIEW;
   process.env.RESEND_API_KEY = "local-test-key";
   process.env.CONTACT_EMAIL_TO = "qa@example.invalid";
   // Fail closed: no test can contact Resend or any real receiving channel.
@@ -52,7 +53,7 @@ beforeEach(() => {
 
 afterEach(() => {
   mock.restoreAll();
-  for (const key of ["RESEND_API_KEY", "CONTACT_EMAIL_TO"]) {
+  for (const key of ["RESEND_API_KEY", "CONTACT_EMAIL_TO", "SITE04_LOCAL_PREVIEW"]) {
     if (previousEnv[key] === undefined) delete process.env[key];
     else process.env[key] = previousEnv[key];
   }
@@ -223,4 +224,12 @@ test("WhatsApp fallback uses the official number and encodes contextual messages
     if (previous === undefined) delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
     else process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = previous;
   }
+});
+
+test("private preview never forwards a valid contact even with credentials present", async () => {
+  process.env.SITE04_LOCAL_PREVIEW = "1";
+  const response = await POST(request());
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).ok, false);
+  assert.equal(globalThis.fetch.mock.callCount(), 0);
 });

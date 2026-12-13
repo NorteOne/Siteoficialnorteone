@@ -1,0 +1,92 @@
+.page {
+  --ink: var(--color-azul-profundo);
+  --night: var(--color-azul-noturno);
+  --body: #505962;
+  --rust: var(--color-cobre-ink);
+  color: var(--ink);
+  background: var(--color-paper);
+}
+.cover {
+  color: var(--color-off-white);
+  background: var(--night);
+  padding-block: clamp(3.15rem, 7.2vw, 7.2rem);
+}
+.eyebrow {
+  color: var(--rust);
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.cover .eyebrow { color: #e5b18a; margin: 0 0 1rem; }
+.cover h1 {
+  margin: 0;
+  font: 710 clamp(2.4rem, 5.2vw, 5.55rem)/1.02 var(--font-display);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.cover p:last-child {
+  margin: 1rem 0 0;
+  max-inline-size: 52ch;
+  color: var(--color-azul-nevoa);
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+.body { padding-block: clamp(3rem, 7.4vw, 7rem); }
+.reading {
+  display: grid;
+  gap: clamp(2.25rem, 7vw, 7rem);
+  max-inline-size: 75rem;
+}
+.reading > * { min-inline-size: 0; }
+.index { align-self: start; }
+.index ol {
+  columns: 2 13rem;
+  column-gap: 1.5rem;
+  padding: 0;
+  margin: .65rem 0 0;
+  list-style: none;
+}
+.index ol li { break-inside: avoid; }
+.index a {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 44px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--rust) 65%, transparent);
+  text-underline-offset: .24em;
+  font-size: .94rem;
+  font-weight: 650;
+}
+.index a:hover { text-decoration-color: var(--ink); }
+.index a span, .entry h2 > span { color: var(--rust); font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.text { display: grid; gap: clamp(2.25rem, 5vw, 4.25rem); }
+.entry h2 {
+  display: grid;
+  grid-template-columns: clamp(2rem, 4.2vw, 3.4rem) minmax(0, 1fr);
+  gap: .6rem;
+  margin: 0;
+  font: 740 clamp(1.45rem, 3.2vw, 2.5rem)/1.12 var(--font-display);
+  letter-spacing: -.045em;
+  scroll-margin-block-start: 1rem;
+}
+.entry h2:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+.entryBody {
+  margin: .7rem 0 0;
+  max-inline-size: 62ch;
+  color: var(--body);
+  font-size: clamp(1.02rem, 1.4vw, 1.11rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.entryBody a { color: var(--ink); font-weight: 700; }
+@media (min-width: 870px) {
+  .reading { grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); }
+  .index ol { columns: auto; }
+  .entryBody { padding-inline-start: calc(clamp(2rem, 4.2vw, 3.4rem) + .6rem); }
+}
+@media (min-width: 870px) and (min-height: 700px) {
+  .index { position: sticky; top: 6rem; }
+}

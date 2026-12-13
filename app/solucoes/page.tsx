@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { socialImage, socialLocale } from "@/app/social-metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { InterventionHero, InterventionDiagram, PathLink, type EditorialDiagram } from "./CinematicIntervention";
+import styles from "./interventions.module.css";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
@@ -14,55 +16,49 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: "/solucoes" },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: "/solucoes",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — soluções para empresas funcionarem melhor",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
 const operationalNeeds = [
   {
     number: "01",
-    category: "Rotina",
-    title: "O volume cresceu além da rotina.",
+    category: "Processo e configuração",
+    title: "O que já existe pode resolver.",
     description:
-      "Responsabilidades, etapas e controles já não acompanham o trabalho.",
+      "Se cada pessoa trabalha de um jeito, defina a regra. Se a ferramenta já oferece o recurso, teste-o antes de trocar de sistema.",
   },
   {
     number: "02",
-    category: "Eficiência",
-    title: "O trabalho manual virou gargalo.",
+    category: "Automação",
+    title: "A mesma tarefa toma tempo toda semana.",
     description:
-      "Conferências e tarefas repetidas ocupam a equipe e ampliam o risco de erro.",
+      "Se a regra é estável, teste automatizar a etapa repetitiva e mantenha a revisão humana nas exceções.",
   },
   {
     number: "03",
-    category: "Conexão",
-    title: "As ferramentas não preservam o contexto.",
+    category: "Integração",
+    title: "A passagem quebra o fluxo.",
     description:
-      "A equipe ainda transporta informações entre sistemas e reconstrói o histórico para agir.",
+      "Se cada sistema atende bem à sua função e o erro aparece na transferência, a conexão merece ser comparada com a troca.",
   },
   {
     number: "04",
-    category: "Relacionamento",
-    title: "O atendimento perde continuidade.",
+    category: "Desenvolvimento",
+    title: "Uma regra central continua de fora.",
     description:
-      "Conversas e próximos passos se dispersam entre canais e dependem da memória da equipe.",
+      "Se nem ajustes nem conexões cobrem uma necessidade recorrente que importa ao negócio, estime o custo de construir e manter.",
   },
 ];
 
@@ -71,8 +67,8 @@ const responsePaths = [
     number: "01",
     title: "Organização de processos",
     description:
-      "Reduza espera e retrabalho com etapas, responsáveis e critérios claros. Reorganizamos o fluxo para a equipe executar com mais autonomia.",
-    condition: "Para rotinas que dependem de improviso e controles paralelos.",
+      "Redesenhamos a rotina com responsáveis e critérios explícitos. Quando o recurso já existe na ferramenta, avaliamos configurá-lo em vez de acrescentar outro sistema.",
+    condition: "Quando a dificuldade está na rotina ou em recursos existentes que ainda não foram aproveitados.",
     href: null,
     linkLabel: null,
   },
@@ -80,7 +76,7 @@ const responsePaths = [
     number: "02",
     title: "Integração de sistemas",
     description:
-      "Evite copiar dados entre ferramentas. Conectamos informações e ações por APIs e fluxos definidos para dar continuidade ao trabalho.",
+      "Conectamos sistemas que cumprem papéis diferentes sem substituir suas funções principais. Cada informação tem uma origem definida.",
     condition: "Para ferramentas que funcionam separadas, mas exigem pontes manuais.",
     href: "/solucoes/integracoes",
     linkLabel: "Explorar integração de sistemas",
@@ -89,7 +85,7 @@ const responsePaths = [
     number: "03",
     title: "Automação de processos",
     description:
-      "Libere a equipe de registros e encaminhamentos repetidos. Automatizamos tarefas previsíveis com regras, alertas e tratamento de exceções.",
+      "Executamos etapas recorrentes conforme regras claras. A equipe avalia os casos fora de padrão e pode corrigir ou interromper o fluxo.",
     condition: "Para rotinas frequentes em que trabalho manual limita a capacidade.",
     href: "/solucoes/automacao-de-processos",
     linkLabel: "Conhecer automação de processos",
@@ -98,7 +94,7 @@ const responsePaths = [
     number: "04",
     title: "Software sob medida",
     description:
-      "Faça o sistema acompanhar seu modo de operar. Desenvolvemos ferramentas para fluxos específicos que soluções genéricas deixam em controles paralelos.",
+      "Construímos para regras próprias quando as alternativas existentes não atendem. Definimos o primeiro escopo e o que a empresa terá de manter.",
     condition: "Para processos centrais com necessidades próprias e recorrentes.",
     href: "/solucoes/solucoes-sob-medida",
     linkLabel: "Conhecer sistemas sob medida",
@@ -107,27 +103,33 @@ const responsePaths = [
     number: "05",
     title: "Atendimento inteligente",
     description:
-      "Dê um próximo passo a cada contato. Organizamos distribuição, histórico e acompanhamento; automação e IA podem apoiar tarefas previsíveis com controle humano.",
-    condition: "Para atendimentos que perdem conversas, retornos e oportunidades.",
+      "Conectamos WhatsApp, histórico e agendamento quando o fluxo pede. A IA pode ajudar a organizar solicitações, sem substituir a equipe nos casos que exigem avaliação humana.",
+    condition: "Quando o cliente precisa repetir o contexto a cada troca de atendente.",
     href: "/contato",
-    linkLabel: "Analisar o atendimento da empresa",
+    linkLabel: "Converse sobre seu atendimento",
   },
 ];
 
+const pathDiagrams: Partial<Record<string, EditorialDiagram>> = {
+  "02": "mapping",
+  "03": "routine",
+  "04": "ownership",
+};
+
 const situations = [
   {
-    title: "Atendimento fragmentado",
+    title: "Histórico de atendimento",
     context:
-      "Uma equipe atende por mensagens, agenda compromissos em outra ferramenta e registra o histórico em planilhas.",
+      "Uma assistência recebe dúvidas sobre serviços em vários canais. Quem assume o atendimento precisa achar o histórico antes de orientar o cliente.",
     direction:
-      "Conectar as informações necessárias e automatizar apenas os próximos passos previsíveis.",
+      "Definir um registro por solicitação e testar o histórico da ferramenta atual antes de integrar canais.",
   },
   {
-    title: "Processo específico",
+    title: "Autorização fora do padrão",
     context:
-      "Uma operação tem uma etapa central que nenhuma ferramenta pronta atende sem controles paralelos.",
+      "Uma empresa precisa aprovar uma condição excepcional antes de iniciar um trabalho, mas a responsabilidade muda conforme o valor.",
     direction:
-      "Confirmar a lacuna e construir somente a parte própria que o processo realmente precisa.",
+      "Documentar os limites e verificar se a ferramenta atual permite registrar quem aprovou e por quê.",
   },
 ];
 
@@ -141,41 +143,22 @@ export default function SolucoesPage() {
         ]}
       />
 
-      <section
-        className="section-space bg-azul-noturno text-off-white"
-        aria-labelledby="solucoes-hero-heading"
+      <InterventionHero
+        edition="portfolio"
+        id="solucoes-hero-heading"
+        eyebrow="Estratégia, processos e tecnologia"
+        title="Escolha a intervenção que o problema exige."
+        description="Configurar o que a empresa já usa pode exigir menos investimento do que construir do zero. Compare cada opção pelo que resolve, pelo esforço de adoção e pelo que terá de ser mantido."
+        decisionTitle="O que justifica a mudança"
+        decisions={[
+          ["Adequação", "A alternativa cobre a necessidade e as exceções importantes?"],
+          ["Adoção", "Quanto a rotina muda para quem vai usar?"],
+          ["Custo total", "Quanto custa implantar, adotar e manter? Quem acompanha os ajustes?"],
+        ]}
       >
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-9">
-              <p className="editorial-kicker">
-                Como resolvemos
-              </p>
-              <h1
-                id="solucoes-hero-heading"
-                className="type-page-title mt-8 max-w-[68rem] text-balance"
-              >
-                Soluções para sua operação ganhar capacidade.
-              </h1>
-              <p className="type-lead mt-7 max-w-[49rem] text-azul-nevoa/85 sm:mt-8">
-                Identificamos onde sua empresa perde tempo, informação e
-                oportunidades. Depois implementamos melhorias com processos,
-                software, automação, integrações e IA aplicada.
-              </p>
-              <Link
-                href="/contato"
-                className="mt-5 inline-flex min-h-11 items-center font-semibold text-off-white underline decoration-cobre underline-offset-4 hover:decoration-off-white"
-              >
-                Conversar sobre a operação
-              </Link>
-            </div>
-
-            <p className="type-lead border-t border-[var(--color-border-on-dark)] pt-7 font-medium text-off-white lg:col-span-5 lg:col-start-8 lg:mt-8 lg:pt-8">
-              Cada solução tem um objetivo de negócio antes de ter uma escolha técnica.
-            </p>
-          </div>
-        </Container>
-      </section>
+        <Button href="/contato" size="lg" variant="accent">Avaliar suas alternativas</Button>
+        <a href="#respostas-heading" className="inline-flex min-h-11 items-center font-semibold text-off-white underline decoration-cobre underline-offset-4 hover:decoration-off-white">Comparar caminhos</a>
+      </InterventionHero>
 
       <section
         className="section-space-generous bg-[var(--color-paper)]"
@@ -185,37 +168,36 @@ export default function SolucoesPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
             <div className="lg:col-span-7">
               <p className="editorial-kicker">
-                Onde podemos atuar
+                Grau de intervenção
               </p>
               <h2
                 id="areas-heading"
                 className="type-section-title mt-6 max-w-[58rem] text-balance text-grafite"
               >
-                Onde o esforço da equipe deixa de virar resultado.
+                Comece pela menor mudança que resolve.
               </h2>
             </div>
             <p className="type-lead max-w-[31rem] self-end text-grafite/70 lg:col-span-4 lg:col-start-9">
-              Você não precisa saber qual tecnologia usar. Basta reconhecer
-              onde a operação perdeu clareza, ritmo ou continuidade.
+              A mesma queixa pode ter causas diferentes. Descubra qual hipótese testar antes de decidir o tamanho do investimento.
             </p>
           </div>
 
-          <ol className="editorial-rule mt-16 border-t border-[var(--color-border)] lg:mt-24">
+          <ol className="mt-10 grid gap-x-9 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
             {operationalNeeds.map((need) => (
               <li
                 key={need.number}
-                className="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-5 border-b border-[var(--color-border)] py-8 sm:grid-cols-[3rem_1fr] sm:gap-x-6 sm:py-10 lg:grid-cols-12 lg:items-start lg:gap-x-8 lg:py-12"
+                className="min-w-0"
               >
-                <span className="text-xs font-semibold text-cobre-ink lg:col-span-1">
+                <span aria-hidden="true" className="text-2xl font-semibold tabular-nums text-cobre-ink">
                   {need.number}
                 </span>
-                <p className="text-xs font-semibold uppercase text-grafite/75 lg:col-span-2">
+                <p className="mt-4 text-xs font-bold uppercase tracking-wider text-cobre-ink">
                   {need.category}
                 </p>
-                <h3 className="type-item-title col-span-2 max-w-[38rem] text-grafite sm:col-start-2 lg:col-span-5 lg:col-start-4">
+                <h3 className="type-item-title mt-2 text-grafite">
                   {need.title}
                 </h3>
-                <p className="col-span-2 max-w-[30rem] text-sm leading-6 text-grafite/70 sm:col-start-2 sm:text-base sm:leading-7 lg:col-span-4 lg:col-start-9">
+                <p className="mt-3 text-sm leading-6 text-grafite/80 sm:text-base sm:leading-7">
                   {need.description}
                 </p>
               </li>
@@ -225,60 +207,46 @@ export default function SolucoesPage() {
       </section>
 
       <section
-        className="section-space-generous bg-azul-profundo text-off-white"
+        className={`section-space-generous ${styles.portfolioBlock}`}
         aria-labelledby="respostas-heading"
         data-whatsapp-hide
       >
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
             <div className="lg:col-span-8">
-              <p className="editorial-kicker">
-                Respostas para gargalos reais
+              <p className={styles.label}>
+                O que a Norte One pode implementar
               </p>
               <h2
                 id="respostas-heading"
-                className="type-section-title mt-6 max-w-[58rem] text-balance"
+                className="type-section-title scroll-mt-28 mt-6 max-w-[58rem] text-balance"
               >
-                Do problema ao resultado, com o mecanismo adequado.
+                Cinco caminhos, de reorganizar a rotina a criar um sistema.
               </h2>
             </div>
             <p className="type-lead max-w-[29rem] self-end text-azul-nevoa/80 lg:col-span-4">
-              Uma melhoria pode combinar diferentes soluções. Priorizamos o
-              ganho operacional e definimos como colocá-lo em prática.
+              Os caminhos podem ser combinados quando isso simplifica o trabalho, não para acrescentar ferramentas sem necessidade.
             </p>
           </div>
 
-          <ol className="editorial-rule mt-16 border-t border-[var(--color-border-on-dark)] lg:mt-24">
-            {responsePaths.map((path) => (
-              <li
-                key={path.number}
-                id={path.number === "05" ? "atendimento-inteligente" : undefined}
-                className="grid scroll-mt-24 gap-5 border-b border-[var(--color-border-on-dark)] py-9 sm:grid-cols-12 sm:gap-x-8 sm:py-11 lg:py-14"
-              >
-                <span className="text-xs font-semibold text-cobre sm:col-span-1">
-                  {path.number}
-                </span>
-                <h3 className="type-item-title sm:col-span-3 lg:col-start-3">
-                  {path.title}
-                </h3>
-                <div className="max-w-[31rem] sm:col-span-8 lg:col-span-4 lg:col-start-6">
-                  <p className="text-sm leading-6 text-azul-nevoa/80 sm:text-base sm:leading-7">
-                    {path.description}
-                  </p>
-                  {path.href && path.linkLabel ? (
-                    <Link
-                      href={path.href}
-                      className="mt-5 inline-block text-sm font-semibold text-off-white underline decoration-cobre/60 underline-offset-4 hover:decoration-cobre"
-                    >
-                      {path.linkLabel}
-                    </Link>
-                  ) : null}
-                </div>
-                <p className="border-t border-[var(--color-border-on-dark)] pt-5 text-sm leading-6 text-off-white/90 sm:col-span-8 sm:col-start-5 lg:col-span-3 lg:col-start-10 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                  {path.condition}
-                </p>
-              </li>
-            ))}
+          <ol role="list" className={styles.portfolioItems}>
+            {responsePaths.map((path) => {
+              const diagram = pathDiagrams[path.number];
+              return (
+                <li key={path.number} id={path.number === "05" ? "atendimento-inteligente" : undefined}
+                  className={diagram ? `${styles.hasImage} scroll-mt-28` : "scroll-mt-28"}>
+                  <div>
+                    <span className={styles.portfolioBadge} aria-hidden="true">{path.number}</span>
+                    <h3>{path.title}</h3>
+                    <p>{path.description}</p>
+                    <strong className={styles.portfolioCue}>Quando aplicar</strong>
+                    <p>{path.condition}</p>
+                    {path.href && path.linkLabel ? <PathLink href={path.href}>{path.linkLabel}</PathLink> : null}
+                  </div>
+                  {diagram ? <InterventionDiagram tone={diagram} compact /> : null}
+                </li>
+              );
+            })}
           </ol>
 
         </Container>
@@ -292,56 +260,42 @@ export default function SolucoesPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
             <div className="lg:col-span-8">
               <p className="editorial-kicker">
-                Tipos de desafios que ajudamos a resolver
+                Dois cenários hipotéticos
               </p>
               <h2
                 id="situacoes-heading"
                 className="type-section-title mt-6 max-w-[59rem] text-balance text-grafite"
               >
-                Atendimento, gestão e execução conectados.
+                Antes de acrescentar uma ferramenta, teste a regra.
               </h2>
             </div>
             <p className="type-lead max-w-[31rem] self-end text-grafite/70 lg:col-span-4">
-              Exemplos de aplicação: o desenho final depende dos sistemas,
-              das regras e das necessidades de cada operação.
+              Situações parecidas podem pedir intervenções diferentes. O ponto de partida é o que precisa acontecer na próxima etapa.
             </p>
           </div>
 
-          <dl className="mt-14 border-t border-[var(--color-border)] sm:mt-16 lg:mt-20">
-            {situations.map((situation, index) => (
-              <div
-                key={situation.title}
-                className="grid gap-5 border-b border-[var(--color-border)] py-8 sm:py-9 lg:grid-cols-12 lg:gap-x-8 lg:py-10"
-              >
-                <div className="lg:col-span-3">
-                  <span className="text-xs font-semibold text-cobre-ink">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <dt className="type-item-title mt-4 text-grafite">
-                    {situation.title}
-                  </dt>
+          <div className="mt-10 grid gap-9 lg:mt-14 lg:grid-cols-12 lg:gap-x-10">
+            <div className="lg:col-span-6">
+              <InterventionDiagram tone="cases" compact />
+            </div>
+            <dl className="lg:col-span-6">
+              {situations.map((situation) => (
+                <div key={situation.title} className="py-5 first:pt-0 lg:first:pt-5">
+                  <dt className="type-item-title text-grafite">{situation.title}</dt>
+                  <dd className="mt-2 leading-7 text-grafite/80">{situation.context}</dd>
+                  <dd className="mt-3 leading-7 text-azul-profundo">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-cobre-ink">Direção possível</span>
+                    {situation.direction}
+                  </dd>
                 </div>
-                <dd className="contents">
-                  <p className="max-w-[30rem] text-sm leading-6 text-grafite/70 sm:text-base sm:leading-7 lg:col-span-4 lg:col-start-5">
-                    {situation.context}
-                  </p>
-                  <div className="lg:col-span-3 lg:col-start-10">
-                    <p className="text-xs font-semibold uppercase text-azul-profundo/75">
-                      Direção possível
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-azul-profundo sm:text-base sm:leading-7">
-                      {situation.direction}
-                    </p>
-                  </div>
-                </dd>
-              </div>
-            ))}
-          </dl>
+              ))}
+            </dl>
+          </div>
         </Container>
       </section>
 
       <section
-        className="section-space border-t border-[var(--color-border)] bg-[var(--color-paper-deep)]"
+        className="section-space bg-[var(--color-paper-deep)]"
         aria-labelledby="solucoes-cta-heading"
       >
         <Container>
@@ -352,13 +306,12 @@ export default function SolucoesPage() {
             id="solucoes-cta-heading"
             className="type-section-title mt-8 max-w-[68rem] text-balance text-grafite"
           >
-            Qual gargalo está limitando sua operação?
+            Tem mais de um caminho à vista?
           </h2>
 
-          <div className="mt-12 grid border-t border-[var(--color-border)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8">
+          <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
             <p className="type-lead max-w-[40rem] text-grafite/70 lg:col-span-6">
-              Traga a situação e o impacto que você percebe. Vamos avaliar
-              onde existe uma oportunidade de melhoria e como avançar.
+              Conte o que já tentou, o que funcionou e onde a solução ainda falha. Isso ajuda a comparar o próximo passo sem descartar o que sua empresa já tem. Para uma equipe pequena, pode ser suficiente ajustar uma única rotina.
             </p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
               <Button
@@ -368,7 +321,7 @@ export default function SolucoesPage() {
                 className="w-full min-[375px]:w-auto"
                 data-event="cta_solutions_click"
               >
-                {siteConfig.primaryCta}
+                Comparar opções para minha empresa
               </Button>
             </div>
           </div>

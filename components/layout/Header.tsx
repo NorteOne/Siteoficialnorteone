@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
-import { motion } from "motion/react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { primaryNav, siteConfig } from "@/lib/site-config";
@@ -68,8 +67,16 @@ export function Header() {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") setMenuOpen(false);
     }
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, []);
 
   // Renderizado fora do <header>: um ancestral com backdrop-blur/transform
@@ -77,15 +84,12 @@ export function Header() {
   // posicionamento em tela cheia deste painel quando o header tinha o efeito
   // de vidro ativo (rolagem). Um portal para o <body> evita esse problema.
   const mobileMenu = menuOpen ? (
-    <motion.div
+    <div
       id="mobile-menu"
       role="dialog"
       aria-modal="true"
       aria-label="Menu de navegação"
-      className="fixed inset-0 z-[100] flex flex-col bg-azul-noturno lg:hidden"
-      initial={{ y: -16 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+      className="mobile-menu-enter fixed inset-0 z-[100] flex flex-col bg-azul-noturno lg:hidden"
       onKeyDown={(event) => {
         if (event.key !== "Tab") return;
 
@@ -128,23 +132,23 @@ export function Header() {
 
       <nav
         aria-label="Navegação móvel"
-        className="flex flex-1 flex-col justify-center px-5 sm:px-10"
+        className="flex min-h-0 flex-1 flex-col justify-[safe_center] overflow-y-auto px-5 sm:px-10"
       >
         {headerNav.map((item, index) => (
-          <motion.div
+          <div
             key={item.href}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.03 * index, duration: 0.25 }}
+            className="mobile-menu-item"
+            style={{ animationDelay: `${0.025 * index}s` }}
           >
             <Link
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
               className="block border-b border-[var(--color-border-on-dark)] py-4 font-display text-[1.75rem] font-semibold leading-tight text-off-white sm:py-5 sm:text-[2.25rem]"
             >
               {item.label}
             </Link>
-          </motion.div>
+          </div>
         ))}
       </nav>
 
@@ -152,6 +156,7 @@ export function Header() {
         <Button
           href="/contato"
           variant="light"
+          data-measurement="mobile-header"
           size="lg"
           className="w-full"
           onClick={() => setMenuOpen(false)}
@@ -159,7 +164,7 @@ export function Header() {
           {siteConfig.primaryCta}
         </Button>
       </div>
-    </motion.div>
+    </div>
   ) : null;
 
   return (
@@ -187,14 +192,15 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Navegação principal" className="hidden items-center gap-8 lg:flex xl:gap-10">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-6 lg:flex xl:gap-10">
           {headerNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className={cn(
-                "relative text-[0.8125rem] font-medium text-off-white/70 transition-colors hover:text-off-white",
-                "after:absolute after:-bottom-2.5 after:left-0 after:h-px after:w-0 after:bg-cobre after:transition-all after:duration-300 hover:after:w-full",
+                "relative inline-flex min-h-11 items-center text-[0.8125rem] font-medium text-off-white/80 transition-colors hover:text-off-white",
+                "after:absolute after:bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-cobre after:transition-all after:duration-300 hover:after:w-full",
                 pathname === item.href && "text-off-white after:w-full"
               )}
             >
@@ -219,7 +225,7 @@ export function Header() {
           )}
           aria-label="Abrir menu de navegação"
           aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
+          aria-controls={menuOpen ? "mobile-menu" : undefined}
           onClick={() => setMenuOpen(true)}
         >
           <Menu size={26} aria-hidden="true" />

@@ -162,7 +162,7 @@
   }
 
   .text-off-white .editorial-kicker {
-    color: var(--color-cobre);
+    color: var(--color-cobre-claro);
   }
 
   .editorial-kicker::before {
@@ -317,11 +317,9 @@
 
 @keyframes editorial-content-in {
   from {
-    opacity: 0.76;
     transform: translateY(10px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -343,3 +341,116 @@
     height: 100dvh;
   }
 }
+
+/* Retain restrained navigation motion without a client animation runtime. */
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu-enter {
+    animation: mobile-menu-enter 0.18s var(--ease-premium) both;
+  }
+  .mobile-menu-item {
+    animation: mobile-menu-item 0.22s var(--ease-premium) both;
+  }
+}
+@keyframes mobile-menu-enter {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(0); }
+}
+@keyframes mobile-menu-item {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+
+/* Keep editorial grids within the viewport when the reader enlarges text.
+   Fixed rem gaps on a 12-column tablet grid can otherwise become wider than it. */
+@layer base {
+  body { overflow-wrap: anywhere; }
+  :where(.grid) > * { min-inline-size: 0; }
+}
+@media (min-width: 640px) {
+  .sm\:grid-cols-12.sm\:gap-x-8,
+  .sm\:grid-cols-6.sm\:gap-x-8 {
+    column-gap: min(2rem, 3.2vw);
+  }
+}
+
+/* Enterprise Intelligence Gold: editorial rhythm, original brand tokens. */
+.gold-page{background:var(--color-azul-profundo);color:var(--color-off-white)}
+.gold-rule{border-color:var(--color-border)}
+.gold-page .gold-rule{border-color:var(--color-border-on-dark)}
+.gold-panel{border:1px solid var(--color-border);background:var(--color-paper)}
+.gold-page .gold-panel{background:var(--color-azul-profundo-2);border-color:var(--color-border-on-dark)}
+.gold-section{padding-block:clamp(3.35rem,6.5vw,6.5rem)}
+.gold-kicker,.gold-light-tag{margin:0;color:var(--color-cobre-ink);font-size:.6875rem;line-height:1.5;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.gold-page .gold-kicker{color:#e0ad86}
+.gold-kicker::before{content:"";display:inline-block;width:1.625rem;height:1px;vertical-align:middle;margin-inline-end:.65rem;background:currentColor}
+.gold-hero{position:relative;isolation:isolate;overflow:hidden}
+.gold-hero-grid{display:grid;gap:1.6rem;padding-block:clamp(2.5rem,5vw,5.5rem) 1.5rem;align-items:center}
+.gold-hero-copy,.gold-hero-figure,.gold-stage-rail>*{min-width:0}
+.gold-hero-title{font-size:clamp(2.375rem,5vw,5.125rem);letter-spacing:-.061em;line-height:1.035;margin-block:1rem;max-width:14ch}
+.gold-hero-title span{display:block}
+.gold-hero-title span+span{color:var(--color-azul-nevoa)}
+.gold-hero-lead{max-width:33rem;color:var(--color-azul-nevoa);font-size:clamp(1rem,1.48vw,1.2rem);line-height:1.59}
+.gold-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.375rem;margin-top:1.5rem}
+.gold-link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--color-off-white);font-size:.875rem;font-weight:700;text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--color-cobre-claro);text-decoration-thickness:1px}
+.gold-link-light{color:var(--color-azul-profundo);text-decoration-color:var(--color-cobre-ink)}
+.gold-link svg{flex-shrink:0;transition:transform .22s ease}
+.gold-link:hover svg{transform:translateX(2px)}
+.gold-hero-figure{margin:0;border:1px solid #967659;background:var(--color-azul-noturno)}
+.gold-hero-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--color-azul-profundo-2)}
+.gold-hero-figure figcaption{padding:.75rem .85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem;color:var(--color-azul-nevoa);font-size:.625rem;line-height:1.5;font-weight:600;letter-spacing:.075em;text-transform:uppercase}
+.gold-stage-rail{display:grid;padding:0;margin:0;list-style:none;border-top:1px solid var(--color-border-on-dark)}
+.gold-stage-rail li{padding:.95rem .6rem;display:grid;grid-template-columns:2rem 1fr;gap:.4rem;border-bottom:1px solid var(--color-border-on-dark)}
+.gold-stage-rail strong{font-size:.9rem}.gold-stage-rail p{color:var(--color-azul-nevoa);font-size:.825rem;line-height:1.45;max-width:24ch}
+.gold-index{font-size:.875rem;font-weight:700;color:#e1ad83;font-variant-numeric:tabular-nums}
+.gold-display{margin-top:.75rem;font-size:clamp(2rem,4.3vw,3.875rem);letter-spacing:-.052em;line-height:1.08;max-width:18ch;text-wrap:balance}
+.gold-section-head,.gold-decision-grid,.gold-practice-grid,.gold-founder-grid{display:grid;gap:1.5rem;align-items:start}
+.gold-section-head>p,.gold-body-copy{font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.63;color:var(--color-cinza-pedra);max-width:36rem}
+.gold-page .gold-body-copy{color:var(--color-azul-nevoa)}
+.gold-body-copy{margin-top:1rem}
+.gold-frictions,.gold-process{margin:1.75rem 0 0;padding:0;list-style:none;display:grid;border-top:1px solid #aa9b8a}
+.gold-frictions article,.gold-process li{padding:1.3rem 0;border-bottom:1px solid var(--color-border);min-width:0}
+.gold-frictions h3,.gold-process h3,.gold-decision-list h3{font-size:clamp(1.15rem,2.15vw,1.68rem);letter-spacing:-.025em;line-height:1.18;margin:.55rem 0 .6rem}
+.gold-frictions article>p:last-child,.gold-process li>p{max-width:35ch;color:var(--color-cinza-pedra);line-height:1.57}
+.gold-decision-list{padding:0;margin:0;list-style:none;border-top:1px solid var(--color-border-on-dark)}
+.gold-decision-list li{border-bottom:1px solid var(--color-border-on-dark)}
+.gold-decision-list a{padding:1.15rem .5rem;display:grid;grid-template-columns:1.65rem minmax(0,1fr) 1.2rem;gap:.65rem;align-items:start;transition:background-color .2s ease}
+.gold-decision-list a:hover{background:#142c43}
+.gold-decision-list a p{font-size:.86rem;color:var(--color-azul-nevoa);line-height:1.5}
+.gold-decision-list a p:first-child{color:#dfa982;font-size:.625rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.gold-decision-list a svg{margin-top:.1rem}
+.gold-proof{padding:clamp(1.4rem,4.5vw,3.25rem);border-left:2px solid var(--color-cobre)}
+.gold-time{font-size:clamp(3rem,6.8vw,6rem);line-height:1.2;letter-spacing:-.05em;font-weight:700;font-variant-numeric:tabular-nums}
+.gold-time span{font-size:1.1rem;letter-spacing:0;color:var(--color-azul-nevoa)}
+.gold-proof-note{color:var(--color-azul-nevoa);margin-top:.85rem;padding-top:.65rem;border-top:1px solid var(--color-border-on-dark);font-size:.82rem}
+.gold-founder-grid figure{margin:0;width:min(100%,14rem);border-bottom:3px solid var(--color-cobre)}
+.gold-founder-grid figure img{width:100%;height:auto}
+.gold-founder-credit{font-size:.9rem;font-weight:700;margin-top:1rem}
+.gold-context-link{margin-left:0}
+.gold-closing{align-items:center}
+@media(min-width:640px){
+ .gold-hero-image{aspect-ratio:16/9}
+ .gold-stage-rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gold-stage-rail li:not(:first-child){border-left:1px solid var(--color-border-on-dark);padding-left:1rem}
+ .gold-frictions,.gold-process{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gold-frictions article,.gold-process li{padding:1.6rem 1rem}
+ .gold-frictions article:first-child,.gold-process li:first-child{padding-left:0}
+ .gold-frictions article:not(:first-child),.gold-process li:not(:first-child){border-left:1px solid var(--color-border)}
+ .gold-founder-grid{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);align-items:center;gap:2rem}
+ .gold-founder-grid figure{width:100%;max-width:21rem}
+ .gold-context-link{margin-left:1rem}
+}
+@media(min-width:1024px){
+ .gold-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);column-gap:clamp(1.5rem,4vw,4rem)}
+ .gold-hero-image{aspect-ratio:4/3}
+ .gold-section-head,.gold-decision-grid,.gold-practice-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(2rem,5vw,6rem)}
+ .gold-section-head{align-items:end}
+ .gold-decision-grid,.gold-practice-grid,.gold-closing{align-items:center}
+ .gold-closing>a{justify-self:end}
+ .gold-founder-grid{gap:4rem}
+}
+@media(prefers-reduced-motion:reduce){.gold-link:hover svg{transform:none}}
+.gold-footer{border-top-color:#6b573f}
+
+.gold-practice-grid .gold-body-copy{color:#485761}
+.gold-kicker.gold-kicker-inverse{color:#e0ad86}
+@media(min-width:640px){.sm\:grid-cols-12.sm\:gap-x-6{column-gap:min(1.5rem,2.6vw)}}

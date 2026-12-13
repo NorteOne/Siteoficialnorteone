@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-500.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import { CommercialMeasurement } from "@/components/layout/CommercialMeasurement";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
+import "./cinematic-typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -55,8 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
+        <CommercialMeasurement />
         <Header />
-        <main id="conteudo-principal" className="flex-1">
+        <main id="conteudo-principal" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <Footer />

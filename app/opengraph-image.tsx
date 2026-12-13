@@ -1,9 +1,9 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site-config";
+import { socialImage } from "@/app/social-metadata";
 
 export const runtime = "nodejs";
-export const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
-export const size = { width: 1200, height: 630 };
+export const alt = socialImage.alt;
+export const size = { width: socialImage.width, height: socialImage.height };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {

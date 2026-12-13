@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solucoes",
     "/segmentos",
     "/como-trabalhamos",
+    "/na-pratica",
     "/sobre",
     "/contato",
     "/politica-de-privacidade",
@@ -19,10 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/solucoes/solucoes-sob-medida",
   ];
 
+  // Only include a lastmod when we have a verified content-change date.
   return [...staticRoutes, ...solutionRoutes].map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.7,
   }));
 }

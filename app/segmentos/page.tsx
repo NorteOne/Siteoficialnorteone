@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { socialImage, socialLocale } from "@/app/social-metadata";
+import { ContextosCinematicHero } from "@/components/sections/ContextosCinematicHero";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
+import "./contextos.css";
+import "./cinematic-contextos.css";
 
 const pageTitle = "Contextos operacionais em que podemos ajudar";
 const pageDescription =
@@ -13,88 +19,94 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: "/segmentos" },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: "/segmentos",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — soluções para empresas funcionarem melhor",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
-const operationalContexts = [
-  {
-    title: "Atendimento com muitas pontas",
-    situation:
-      "Conversas, agenda, histórico e acompanhamento acontecem em lugares diferentes.",
-    consequence:
-      "A equipe reconstrói o contexto a cada contato, próximos passos se perdem e o cliente percebe a descontinuidade.",
+const scenes = {
+  gestao: {
+    name: "Gestão",
+    flow: "Solicitação → regra → decisão",
+    title: "O que fica parado quando o dono não está?",
+    detail: "Se compras, exceções e descontos exigem a mesma aprovação, a equipe espera até para decidir o que é rotina. Revise uma semana de aprovações e separe as decisões que podem ter regra clara das que precisam da direção.",
   },
-  {
-    title: "Rotina sustentada por trabalho manual",
-    situation:
-      "Mensagens, planilhas e conferências mantêm tarefas importantes em movimento.",
-    consequence:
-      "O volume consome tempo, aumenta a chance de erro e faz a operação depender de esforço constante.",
+  comercio: {
+    name: "Comércio",
+    flow: "Venda → reposição → compra",
+    title: "O dinheiro está na prateleira certa?",
+    detail: "Um item muito procurado falta enquanto outros ficam meses na prateleira. Compare giro, faltas e prazo de reposição de uma família de produtos antes de reforçar o estoque ou mudar a regra de compra.",
   },
-  {
-    title: "Ferramentas que não compartilham contexto",
-    situation:
-      "Cada sistema resolve uma parte, mas a informação ainda precisa ser transportada por alguém.",
-    consequence:
-      "Surgem registros duplicados, espera entre etapas e uma visão fragmentada do que está acontecendo.",
+  financeiro: {
+    name: "Serviços",
+    flow: "Serviço concluído → revisão → renovação",
+    title: "A entrega terminou. O relacionamento não.",
+    detail: "Uma empresa de manutenção pode concluir um serviço sem registrar quando o equipamento precisará de revisão. A ordem encerrada é um bom lugar para registrar a próxima ação e combinar o contato com o cliente, sem depender da memória de quem fez a visita.",
   },
-  {
-    title: "Crescimento antes da estrutura",
-    situation:
-      "A empresa ampliou clientes, equipe ou volume, mas preservou processos desenhados para uma rotina menor.",
-    consequence:
-      "Decisões se acumulam em poucas pessoas e o aumento da demanda traz mais retrabalho do que capacidade.",
+  saude: {
+    name: "Saúde",
+    flow: "Orientação → acompanhamento → retorno",
+    title: "O retorno orientado chegou à agenda?",
+    detail: "A consulta termina, mas a orientação de retorno pode não chegar à recepção. Separe a decisão clínica do acompanhamento administrativo e defina quem acompanha os retornos pendentes, com acesso apenas às informações necessárias.",
   },
-  {
-    title: "Informação disponível, decisão tardia",
-    situation:
-      "Dados existem em relatórios, planilhas e sistemas, mas chegam separados ou sem uma leitura comum.",
-    consequence:
-      "A gestão reconhece desvios depois que eles já afetaram prazo, atendimento ou resultado.",
+  logistica: {
+    name: "Logística",
+    flow: "Separação → consolidação → saída",
+    title: "A rota fez duas viagens quando bastava uma.",
+    detail: "Cargas incompletas podem multiplicar saídas e encarecer o frete, mas consolidar tudo também pode atrasar entregas. Compare ocupação, distância e prazo por rota para decidir quando agrupar e quando despachar.",
   },
-  {
-    title: "Operação dependente de pessoas-chave",
-    situation:
-      "Partes importantes do trabalho vivem na memória, experiência ou disponibilidade de alguém específico.",
-    consequence:
-      "Ausências interrompem a rotina, novos integrantes demoram a ganhar autonomia e o conhecimento não circula.",
+  agro: {
+    name: "Agronegócio",
+    flow: "Aplicação → talhão → custo",
+    title: "O custo por talhão some na média.",
+    detail: "O total de insumos pode estar correto e ainda esconder onde o consumo destoou do plano. Registre a aplicação por talhão, com a unidade de medida e a data, para comparar áreas e investigar desvios antes da próxima compra.",
   },
-];
+  industria: {
+    name: "Indústria",
+    flow: "Insumo → lote → liberação",
+    title: "Quanto tempo leva para rastrear um lote?",
+    detail: "Quando um lote fica retido por uma divergência, buscar a origem em etiquetas e registros separados prolonga a parada. Meça o tempo de rastreio antes de rever como insumo, ordem e liberação são associados.",
+  },
+} as const;
 
-const contextVariations = [
-  {
-    title: "A forma muda com a rotina.",
-    description:
-      "Em uma clínica, a continuidade pode quebrar entre mensagem, agenda e retorno. Em uma empresa de serviços, entre proposta, execução e acompanhamento. Em uma operação comercial, entre contato, pedido e pós-venda.",
-  },
-  {
-    title: "O porte muda a escala.",
-    description:
-      "Uma empresa pequena pode concentrar decisões em uma pessoa. Uma operação maior pode repetir a mesma dependência entre equipes inteiras. Nos dois casos, o trabalho fica vulnerável.",
-  },
-];
+type SceneKey = keyof typeof scenes;
+
+function ContextFolio({ index }: { index: string }) {
+  return <span className="ctx-folio" aria-hidden="true">{index}</span>;
+}
+
+function ContextText({ sector }: { sector: SceneKey }) {
+  const scene = scenes[sector];
+  return (
+    <div className="ctx-subject">
+      <p className="ctx-label">{scene.name}</p>
+      <h3 id={`contexto-${sector}`}>{scene.title}</h3>
+      <p className="ctx-flow">
+        {scene.flow.split(" → ").map((step, index) => (
+          <span key={step}>
+            {index > 0 ? <><ArrowRight aria-hidden="true" className="ctx-arrow" size={13} /><span className="sr-only">, depois </span></> : null}
+            {step}
+          </span>
+        ))}
+      </p>
+      <p className="ctx-body">{scene.detail}</p>
+    </div>
+  );
+}
 
 export default function SegmentosPage() {
   return (
-    <>
+    <div className="ctx-page">
       <BreadcrumbJsonLd
         items={[
           { name: "Início", url: siteConfig.url },
@@ -105,216 +117,110 @@ export default function SegmentosPage() {
         ]}
       />
 
-      <section
-        className="section-space bg-azul-noturno text-off-white"
-        aria-labelledby="segmentos-hero-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-10">
-              <p className="editorial-kicker">
-                Contextos de operação
-              </p>
-              <h1
-                id="segmentos-hero-heading"
-                className="type-page-title mt-8 max-w-[70rem] text-balance"
-              >
-                Empresas diferentes esbarram nos mesmos problemas de operação.
-              </h1>
-              <p className="type-lead mt-7 max-w-[51rem] text-azul-nevoa/85 sm:mt-8">
-                O setor e o porte mudam. O que define onde podemos ajudar é a
-                forma como atendimento, processos, informação e pessoas
-                precisam funcionar juntos.
-              </p>
-            </div>
+      <ContextosCinematicHero />
 
-            <p className="type-lead border-t border-[var(--color-border-on-dark)] pt-7 font-medium text-off-white lg:col-span-5 lg:col-start-8 lg:mt-8 lg:pt-8">
-              O impacto se revela em prazo, capacidade, atendimento e visibilidade da gestão.
-            </p>
+      <section className="ctx-section ctx-paper" aria-labelledby="variacoes-heading" data-whatsapp-hide>
+        <Container>
+          <header className="ctx-intro">
+            <div>
+              <p className="ctx-label">Contexto, não categoria</p>
+              <h2 id="variacoes-heading" tabIndex={-1} className="ctx-display">Da decisão ao atendimento.</h2>
+            </div>
+            <p className="ctx-lead">Os cenários e as imagens são ilustrativos. Use os exemplos para reconhecer situações semelhantes na sua empresa.</p>
+          </header>
+
+          <article className="ctx-management" aria-labelledby="contexto-gestao">
+            <p className="ctx-folio" aria-hidden="true">01</p>
+            <ContextText sector="gestao" />
+          </article>
+
+          <article className="ctx-market" aria-labelledby="contexto-comercio">
+            <ContextFolio index="02" />
+            <ContextText sector="comercio" />
+          </article>
+
+          <div className="ctx-duo ctx-relationships">
+            <article aria-labelledby="contexto-financeiro">
+              <ContextFolio index="03" />
+              <ContextText sector="financeiro" />
+            </article>
+            <article aria-labelledby="contexto-saude">
+              <ContextFolio index="04" />
+              <ContextText sector="saude" />
+            </article>
           </div>
         </Container>
       </section>
 
-      <section
-        className="section-space-generous bg-[var(--color-paper)]"
-        aria-labelledby="contextos-heading"
-      >
+      <section className="ctx-section ctx-dark ctx-operations" aria-labelledby="operacoes-heading" data-whatsapp-hide>
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-8">
-              <p className="editorial-kicker">
-                Situações recorrentes
-              </p>
-              <h2
-                id="contextos-heading"
-                className="type-section-title mt-6 max-w-[61rem] text-balance text-grafite"
-              >
-                O problema aparece primeiro no esforço que a rotina exige.
-              </h2>
-            </div>
-            <p className="type-lead max-w-[31rem] self-end text-grafite/70 lg:col-span-4">
-              Estes contextos existem em empresas de tamanhos diferentes. A
-              escala muda; a necessidade de entender a causa permanece.
-            </p>
-          </div>
-
-          <ol className="editorial-rule mt-16 space-y-14 border-t border-[var(--color-border)] sm:mt-20 sm:space-y-16 lg:mt-24 lg:space-y-20">
-            {operationalContexts.map((context, index) => (
-              <li
-                key={context.title}
-                className="grid grid-cols-1 gap-7 border-b border-[var(--color-border)] pb-14 pt-8 sm:pb-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8 lg:pb-20 lg:pt-12"
-              >
-                <div className="lg:col-span-6">
-                  <p className="text-xs font-semibold text-cobre-ink">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="type-item-title mt-5 max-w-[42rem] text-balance text-grafite">
-                    {context.title}
-                  </h3>
-                  <p className="type-lead mt-5 max-w-[37rem] text-grafite/70">
-                    {context.situation}
-                  </p>
-                </div>
-
-                <div className="border-l border-cobre pl-5 lg:col-span-4 lg:col-start-9 lg:self-end lg:pl-6">
-                  <p className="text-xs font-semibold uppercase text-azul-profundo/75">
-                    Consequência na operação
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-azul-profundo sm:text-base sm:leading-7">
-                    {context.consequence}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section
-        className="section-space bg-azul-profundo text-off-white"
-        aria-labelledby="variacoes-heading"
-        data-whatsapp-hide
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-8">
-              <p className="editorial-kicker">
-                Contexto, não categoria
-              </p>
-              <h2
-                id="variacoes-heading"
-                className="type-section-title mt-6 max-w-[58rem] text-balance"
-              >
-                O mesmo padrão assume formas diferentes.
-              </h2>
-            </div>
-            <p className="type-lead max-w-[29rem] self-end text-azul-nevoa/80 lg:col-span-4">
-              Clínicas, empresas de serviços e operações comerciais têm fluxos
-              diferentes. A resposta considera essas diferenças desde o diagnóstico.
-            </p>
-          </div>
-
-          <div className="editorial-rule mt-16 border-t border-[var(--color-border-on-dark)] lg:mt-24">
-            {contextVariations.map((variation) => (
-              <article
-                key={variation.title}
-                className="grid gap-5 border-b border-[var(--color-border-on-dark)] py-9 sm:grid-cols-12 sm:gap-x-8 sm:py-11 lg:py-14"
-              >
-                <h3 className="type-item-title max-w-[34rem] sm:col-span-5">
-                  {variation.title}
-                </h3>
-                <p className="max-w-[38rem] text-sm leading-6 text-azul-nevoa/80 sm:col-span-6 sm:col-start-7 sm:text-base sm:leading-7">
-                  {variation.description}
-                </p>
-              </article>
-            ))}
+          <header className="ctx-ops-heading">
+            <p className="ctx-label">Fluxos operacionais</p>
+            <h2 id="operacoes-heading" className="ctx-display">Da expedição ao campo e à linha de produção.</h2>
+          </header>
+          <article className="ctx-dispatch" aria-labelledby="contexto-logistica">
+            <ContextFolio index="05" />
+            <ContextText sector="logistica" />
+          </article>
+          <div className="ctx-duo ctx-production">
+            <article aria-labelledby="contexto-agro">
+              <ContextFolio index="06" />
+              <ContextText sector="agro" />
+            </article>
+            <article aria-labelledby="contexto-industria">
+              <ContextFolio index="07" />
+              <ContextText sector="industria" />
+            </article>
           </div>
         </Container>
       </section>
 
-      <section
-        className="section-space-generous bg-[var(--color-paper-deep)]"
-        aria-labelledby="conversa-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-7">
-              <p className="editorial-kicker">
-                Quando procurar ajuda
-              </p>
-              <h2
-                id="conversa-heading"
-                className="type-section-title mt-6 max-w-[40rem] text-balance text-grafite"
-              >
-                Quando a equipe compensa o processo, existe um gargalo a investigar.
-              </h2>
-            </div>
-            <p className="type-lead max-w-[31rem] self-end text-grafite/70 lg:col-span-4 lg:col-start-9">
-              Esforço, demora e dependência recorrentes já justificam
-              investigar — sem esperar uma ruptura.
-            </p>
+      <section className="ctx-section ctx-stone" aria-labelledby="contextos-heading">
+        <Container className="ctx-diagnostic">
+          <div>
+            <p className="ctx-label">O que observar na sua operação</p>
+            <h2 id="contextos-heading" className="ctx-display">Leve três pistas para o diagnóstico.</h2>
+            <Link href="/como-trabalhamos" className="ctx-link">
+              Conhecer o método <ArrowUpRight aria-hidden="true" size={17} />
+            </Link>
           </div>
-
-          <aside className="mt-16 grid border-t border-[var(--color-border)] pt-10 sm:mt-20 sm:pt-12 lg:mt-24 lg:grid-cols-12 lg:gap-x-8 lg:pt-16">
-            <div className="lg:col-span-4">
-              <p className="text-xs font-semibold uppercase text-cobre-ink">
-                Um contexto em foco hoje
-              </p>
-              <h3 className="type-item-title mt-5 text-grafite">
-                Operações de clínicas
-              </h3>
+          <dl>
+            <div>
+              <dt>Um episódio recente</dt>
+              <dd>Escolha uma ocorrência concreta. Onde começou e em que ponto o fluxo saiu do esperado?</dd>
             </div>
-            <div className="mt-7 max-w-[48rem] lg:col-span-7 lg:col-start-6 lg:mt-0">
-              <p className="type-lead text-grafite">
-                Hoje dedicamos atenção especial a operações em que atendimento,
-                agenda, histórico e relacionamento precisam funcionar em
-                sequência.
-              </p>
-              <p className="mt-5 text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8">
-                Clínicas tornam essa necessidade especialmente visível. Esse
-                foco aprofunda nosso entendimento de continuidade operacional
-                sem limitar a Norte One a esse setor.
-              </p>
+            <div>
+              <dt>Um registro para conferir</dt>
+              <dd>Separe o que mostra o problema: uma decisão aguardando aprovação, um registro de ruptura ou uma liberação pendente.</dd>
             </div>
-          </aside>
+            <div>
+              <dt>Uma medida de impacto</dt>
+              <dd>Estime a frequência e anote o que se perde na prática: horas, espaço, prazo ou capacidade de atendimento.</dd>
+            </div>
+          </dl>
         </Container>
       </section>
 
-      <section
-        className="section-space bg-azul-noturno text-off-white"
-        aria-labelledby="segmentos-cta-heading"
-      >
-        <Container>
-          <p className="editorial-kicker">
-            Seu contexto
-          </p>
-          <h2
-            id="segmentos-cta-heading"
-            className="type-section-title mt-8 max-w-[70rem] text-balance"
-          >
-            Seu contexto define a melhoria que merece prioridade.
-          </h2>
-
-          <div className="mt-12 grid border-t border-[var(--color-border-on-dark)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8">
-            <p className="type-lead max-w-[41rem] text-azul-nevoa/80 lg:col-span-6">
-              Se algo na rotina está exigindo mais esforço do que deveria, a
-              conversa pode começar pelo que acontece e pelas consequências
-              para o trabalho.
-            </p>
-            <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button
-                href="/contato"
-                size="lg"
-                variant="accent"
-                className="w-full min-[375px]:w-auto"
-                data-event="cta_segments_click"
-              >
-                {siteConfig.primaryCta}
-              </Button>
-            </div>
+      <section className="ctx-section ctx-dark" aria-labelledby="segmentos-cta-heading">
+        <Container className="ctx-closing">
+          <div>
+            <p className="ctx-label">Seu contexto</p>
+            <h2 id="segmentos-cta-heading" className="ctx-display">Qual cenário mais se parece com o seu?</h2>
+          </div>
+          <div>
+            <p className="ctx-lead">Conte qual situação se repete e o que ela custa à empresa. Basta descrever o processo que você quer entender melhor.</p>
+            <Button
+              href="/contato"
+              size="lg"
+              variant="accent"
+              className="w-full min-[375px]:w-auto"
+              data-event="cta_segments_click"
+            >
+              Falar sobre meu contexto
+            </Button>
           </div>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

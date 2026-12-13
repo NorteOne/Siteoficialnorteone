@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
-import { Positioning } from "@/components/sections/Positioning";
-import { Problems } from "@/components/sections/Problems";
-import { SolutionsOverview } from "@/components/sections/SolutionsOverview";
-import { AboutTeaser } from "@/components/sections/AboutTeaser";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { socialLocale } from "@/app/social-metadata";
+import { CinematicHero } from "@/components/sections/CinematicHero";
+import { CinematicNarrative } from "@/components/sections/CinematicNarrative";
+import "./cinematic-hero.css";
+import "./cinematic-narrative.css";
 
-const homeTitle = "Norte One — Software, automação e eficiência operacional";
+const homeTitle = "Norte One | Consultoria tecnológica e eficiência operacional";
 const homeDescription =
-  "Identifique gargalos e crie capacidade de crescimento com a Norte One. Visão de negócio, software sob medida, automação e integrações para melhorar sua operação.";
+  "Em Sinop (MT), a Norte One diagnostica gargalos e melhora operações com processos, automação, integração ou software sob medida, conforme a necessidade.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
   description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: "/",
     title: homeTitle,
@@ -30,12 +30,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <Problems />
-      <SolutionsOverview />
-      <Positioning />
-      <AboutTeaser />
-      <FinalCTA />
+      <CinematicHero />
+      <CinematicNarrative />
     </>
   );
 }

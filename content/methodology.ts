@@ -1,40 +1,46 @@
 import type { MethodologyStep } from "@/types";
 
-export const methodology: MethodologyStep[] = [
+export const methodology = [
   {
     step: "01",
     title: "Entender",
     description:
-      "Conhecer o negócio, os objetivos e as dificuldades de quem executa o trabalho.",
+      "Ouvir a liderança e a equipe, registrar o efeito observado e delimitar onde a investigação começa e termina.",
+    deliverable: "Registro do problema: rotina afetada, objetivo e restrições.",
   },
   {
     step: "02",
     title: "Mapear",
     description:
-      "Identificar gargalos, dependências e perdas de tempo entre as etapas da operação.",
+      "Observar o fluxo, incluindo pelo menos uma ocorrência representativa do problema, para localizar esperas, decisões e exceções.",
+    deliverable: "Mapa do fluxo atual, com responsáveis e pontos de espera.",
   },
   {
     step: "03",
     title: "Priorizar",
     description:
-      "Avaliar impacto, esforço e risco para escolher onde a mudança merece começar.",
+      "Comparar frequência e impacto com esforço e risco. Definir um indicador e registrar o ponto de partida da medição.",
+    deliverable: "Prioridades justificadas e referência inicial do indicador.",
   },
   {
     step: "04",
     title: "Propor",
     description:
-      "Definir a resposta, o escopo e os critérios para avaliar a melhoria esperada.",
+      "Comparar as alternativas e mostrar o que cada uma resolve, o que fica fora e quais responsabilidades a mudança exige.",
+    deliverable: "Recomendação com alternativas, escopo e critérios de aceite.",
   },
   {
     step: "05",
     title: "Implementar",
     description:
-      "Construir, configurar e integrar a solução junto de quem vai usá-la na rotina.",
+      "Implantar por etapas, combinar a janela de mudança quando necessária e validar com a equipe o fluxo habitual e as exceções previstas.",
+    deliverable: "Melhoria implantada, registro de aceite e orientação de uso.",
   },
   {
     step: "06",
     title: "Acompanhar",
     description:
-      "Observar o uso e os resultados, tratar falhas e ajustar o que ainda limita a operação.",
+      "Acompanhar o uso e comparar períodos equivalentes. Se a mudança não produzir o efeito esperado, registrar desvios e ajustes.",
+    deliverable: "Comparativo com a linha de base e ajustes documentados.",
   },
-];
+] satisfies (MethodologyStep & { deliverable: string })[];

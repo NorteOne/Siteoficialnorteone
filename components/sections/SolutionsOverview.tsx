@@ -4,9 +4,9 @@ import { Container } from "@/components/ui/Container";
 
 const responsePaths = [
   {
-    title: "Uma rotina que a equipe consegue acompanhar",
+    title: "Organizar o processo e aproveitar o que já existe",
     description:
-      "Etapas, responsáveis e próximos passos claros reduzem espera e ajudam a distribuir o trabalho. A melhoria começa pela organização do processo.",
+      "Quando o problema é falta de padrão ou de responsabilidade, definimos uma rotina clara e avaliamos se a ferramenta atual já permite executá-la.",
     href: "/solucoes",
   },
   {
@@ -41,15 +41,15 @@ export function SolutionsOverview() {
       <Container>
         <div className="editorial-reveal grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-8">
           <div className="lg:col-span-8">
-            <p className="editorial-kicker">A operação que você quer construir</p>
+            <p className="editorial-kicker">Alternativas de melhoria</p>
             <h2 id="solucoes-heading" className="type-section-title mt-6 max-w-[59rem] text-balance text-grafite">
-              Mais fluidez para trabalhar. Mais clareza para crescer.
+              A resposta depende do que trava o trabalho.
             </h2>
           </div>
           <div className="lg:col-span-3 lg:col-start-10 lg:flex lg:items-end">
             <p className="type-lead max-w-[30rem] text-grafite/70">
-              Melhorias concretas na rotina criam capacidade. Escolhemos e
-              implementamos o mecanismo adequado a cada gargalo.
+              Começamos pelo caminho menos complexo que atende à necessidade.
+              Só avançamos quando há uma razão operacional clara.
             </p>
           </div>
         </div>

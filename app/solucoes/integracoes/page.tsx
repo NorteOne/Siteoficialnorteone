@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { socialImage, socialLocale } from "@/app/social-metadata";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { InterventionHero, InterventionDiagram } from "../CinematicIntervention";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
@@ -15,42 +17,36 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: pagePath },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: pagePath,
     title: `${pageTitle} | Norte One`,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — integração de sistemas",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${pageTitle} | Norte One`,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
 const fractures = [
   {
     number: "01",
-    title: "A informação começa em um lugar.",
-    description: "Pedidos, conversas e registros entram por ferramentas diferentes.",
+    title: "O fato tem uma origem.",
+    description: "O pagamento é confirmado em um sistema. O prazo prometido ao cliente é registrado em outro.",
   },
   {
     number: "02",
-    title: "Uma pessoa leva o contexto adiante.",
-    description: "Dados são copiados, resumidos ou reinterpretados para a próxima etapa.",
+    title: "A transferência atrasa.",
+    description: "O registro depende de uma cópia ou de uma importação manual. Enquanto isso, a próxima etapa trabalha com informação antiga.",
   },
   {
     number: "03",
-    title: "Cada sistema guarda uma versão.",
-    description: "Duplicidades atrasam a decisão e dificultam saber qual informação vale.",
+    title: "A divergência vira retrabalho.",
+    description: "A equipe precisa conferir a origem antes de corrigir cobrança, liberar um pedido ou fechar o período.",
   },
 ];
 
@@ -90,42 +86,20 @@ export default function IntegracoesPage() {
         ]}
       />
 
-      <section className="section-space bg-azul-noturno text-off-white" aria-labelledby="integracoes-heading">
-        <Container>
-          <nav aria-label="Navegação estrutural" className="text-sm text-azul-nevoa/75">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href="/" className="hover:text-off-white">Início</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/solucoes" className="hover:text-off-white">Soluções</Link></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-off-white">Integrações</li>
-            </ol>
-          </nav>
-
-          <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-9">
-              <p className="text-xs font-semibold uppercase text-cobre sm:text-sm">Integrações</p>
-              <h1 id="integracoes-heading" className="type-page-title mt-8 max-w-[68rem] text-balance">
-                Seus sistemas conectados. Sua equipe livre das cópias manuais.
-              </h1>
-            </div>
-            <div className="border-t border-[var(--color-border-on-dark)] pt-7 lg:col-span-5 lg:col-start-8 lg:mt-8">
-              <p className="type-lead font-medium">
-                Informação consistente entre ferramentas permite que o trabalho avance com menos conferência e espera.
-              </p>
-              <p className="mt-5 text-base leading-7 text-azul-nevoa/80">
-                Mapeamos a passagem de dados e implementamos conexões por APIs, eventos ou importações, com regras de acesso e tratamento de falhas.
-              </p>
-              <Link
-                href="/contato"
-                className="mt-5 inline-flex min-h-11 items-center font-semibold text-off-white underline decoration-cobre underline-offset-4 hover:decoration-off-white"
-              >
-                Conversar sobre a operação
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <InterventionHero
+        edition="connection"
+        id="integracoes-heading"
+        eyebrow="Integração de sistemas"
+        breadcrumb="Integrações"
+        title="Quando os sistemas não concordam, a decisão atrasa."
+        description="Um registro desatualizado pode atrasar uma cobrança, liberar um serviço na hora errada ou distorcer o saldo a receber. Integramos quando o problema está na passagem, não nas ferramentas em si."
+        decisionTitle="O que precisa estar definido"
+        decisions={[
+          ["Fonte oficial", "Definir qual sistema registra o fato que vale."],
+          ["Passagem", "Enviar só o necessário, na frequência que o trabalho exige."],
+          ["Falha", "Avisar quem pode confirmar e corrigir uma ausência ou divergência."],
+        ]}
+      />
 
       <section className="section-space-generous bg-[var(--color-paper)]" aria-labelledby="fratura-heading" data-whatsapp-hide>
         <Container>
@@ -133,19 +107,19 @@ export default function IntegracoesPage() {
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">O problema</p>
               <h2 id="fratura-heading" className="type-section-title mt-5 max-w-[51rem] text-balance text-grafite">
-                Ferramentas desconectadas transformam pessoas em pontes.
+                O dado muda em um sistema. Sua equipe precisa avisar o outro?
               </h2>
             </div>
             <p className="max-w-[31rem] self-end text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8 lg:col-span-4 lg:col-start-9">
-              O custo aparece nas cópias, conferências e reconstruções de contexto entre uma etapa e outra.
+              Compare quando o fato aconteceu com quando a próxima área soube dele. Esse atraso ajuda a explicar por que uma decisão chegou tarde.
             </p>
           </div>
 
-          <ol className="mt-14 grid border-t border-[var(--color-border)] sm:mt-16 lg:mt-20 lg:grid-cols-4">
+          <ol className="mt-10 grid sm:grid-cols-3 lg:mt-14 gap-y-5 gap-x-8">
             {fractures.map((fracture) => (
-              <li key={fracture.number} className="border-b border-[var(--color-border)] py-8 lg:min-h-[22rem] lg:border-r lg:px-7 lg:last:border-r-0">
-                <span className="text-xs font-semibold text-cobre-ink">{fracture.number}</span>
-                <h3 className="type-item-title mt-8 max-w-[18rem] text-grafite">{fracture.title}</h3>
+              <li key={fracture.number} className="min-w-0">
+                <span aria-hidden="true" className="text-2xl font-semibold tabular-nums text-cobre-ink">{fracture.number}</span>
+                <h3 className="type-item-title mt-4 text-grafite">{fracture.title}</h3>
                 <p className="mt-5 max-w-[20rem] text-sm leading-6 text-grafite/70 sm:text-base sm:leading-7">{fracture.description}</p>
               </li>
             ))}
@@ -159,16 +133,16 @@ export default function IntegracoesPage() {
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Antes da integração</p>
               <h2 id="alternativas-heading" className="type-section-title mt-5 max-w-[39rem] text-balance text-grafite">
-                Conexões desenhadas para o fluxo real da empresa.
+                Nem todo sistema precisa se conectar a outro.
               </h2>
               <p className="mt-7 max-w-[34rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8">
                 Avaliamos o que preservar, simplificar ou substituir para reduzir trabalho manual sem criar dependências desnecessárias.
               </p>
             </div>
 
-            <dl className="border-t border-[var(--color-border)] lg:col-span-6 lg:col-start-7">
+            <dl className="lg:col-span-6 lg:col-start-7">
               {beforeIntegrating.map((item) => (
-                <div key={item.verb} className="border-b border-[var(--color-border)] py-7">
+                <div key={item.verb} className="py-7">
                   <dt className="grid gap-2 sm:grid-cols-[7rem_1fr] sm:gap-x-6">
                     <span className="text-xs font-semibold uppercase text-cobre-ink">{item.verb}</span>
                     <span className="type-item-title text-grafite">{item.question}</span>
@@ -183,22 +157,22 @@ export default function IntegracoesPage() {
 
       <section className="section-space bg-azul-profundo text-off-white" aria-labelledby="integracao-criterios-heading">
         <Container>
-          <p className="text-xs font-semibold uppercase text-cobre sm:text-sm">Critérios de decisão</p>
+          <p className="text-xs font-semibold uppercase text-cobre-claro sm:text-sm">Critérios de decisão</p>
           <h2 id="integracao-criterios-heading" className="type-section-title mt-5 max-w-[56rem] text-balance">
-            Preservar o que funciona exige clareza sobre o que deve circular.
+            Integrar ou substituir? Comece pelo que já funciona.
           </h2>
 
-          <div className="mt-14 grid border-y border-[var(--color-border-on-dark)] sm:mt-16 lg:grid-cols-2 lg:divide-x lg:divide-[var(--color-border-on-dark)]">
+          <div className="mt-14 grid sm:mt-16 lg:grid-cols-2">
             <div className="py-9 lg:pr-12 lg:py-12">
-              <p className="text-xs font-semibold uppercase text-cobre">Faz sentido quando</p>
+              <p className="text-xs font-semibold uppercase text-cobre-claro">Faz sentido quando</p>
               <ul className="mt-7 space-y-5 text-base leading-7 text-azul-nevoa/85">
                 <li>as ferramentas atendem bem às suas funções principais;</li>
                 <li>a quebra acontece na passagem de dados ou ações entre elas;</li>
                 <li>há uma fonte oficial e alguém responsável por acompanhar a conexão.</li>
               </ul>
             </div>
-            <div className="border-t border-[var(--color-border-on-dark)] py-9 lg:border-t-0 lg:pl-12 lg:py-12">
-              <p className="text-xs font-semibold uppercase text-cobre">Não faz sentido quando</p>
+            <div className="py-9 lg:pl-12 lg:py-12">
+              <p className="text-xs font-semibold uppercase text-cobre-claro">Não faz sentido quando</p>
               <ul className="mt-7 space-y-5 text-base leading-7 text-azul-nevoa/85">
                 <li>uma das ferramentas já não atende ao processo;</li>
                 <li>dados, regras ou responsabilidades ainda não estão definidos;</li>
@@ -222,12 +196,12 @@ export default function IntegracoesPage() {
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Confiabilidade</p>
               <h2 id="integracao-riscos-heading" className="type-section-title mt-5 max-w-[42rem] text-balance text-grafite">
-                Integrações com controle sobre dados e falhas.
+                Quatro falhas que uma integração precisa evitar.
               </h2>
             </div>
-            <ol className="border-t border-[var(--color-border)] lg:col-span-6 lg:col-start-7">
+            <ol className="lg:col-span-6 lg:col-start-7">
               {risks.map((risk, index) => (
-                <li key={risk} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-[var(--color-border)] py-7">
+                <li key={risk} className="grid grid-cols-[2.5rem_1fr] gap-4 py-7">
                   <span className="text-xs font-semibold text-cobre-ink">{String(index + 1).padStart(2, "0")}</span>
                   <p className="type-item-title text-grafite">{risk}</p>
                 </li>
@@ -235,29 +209,30 @@ export default function IntegracoesPage() {
             </ol>
           </div>
 
-          <div className="mt-16 grid border-t border-[var(--color-border)] pt-10 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-4">
+          <div className="mt-12 grid gap-8 pt-8 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+            <div className="min-w-0 lg:col-span-5 lg:col-start-8">
               <p className="text-xs font-semibold uppercase text-cobre-ink">Situação hipotética</p>
-              <h2 className="type-item-title mt-5 text-grafite">O atendimento conhece o cliente, mas a agenda não.</h2>
+              <h2 className="type-item-title mt-5 text-grafite">O pagamento foi estornado. A previsão ainda conta com ele.</h2>
+              <div className="mt-5 text-base leading-7 text-grafite/80">
+              <p>Em uma empresa que vende serviços recorrentes, o meio de pagamento registra um estorno, mas o financeiro só descobre no fechamento. O saldo a receber permanece maior do que deveria.</p>
+              <p className="mt-5">A conexão pode vincular o estorno à cobrança original e sinalizar divergências sem correspondência. O teste é conciliar ambos os registros sem lançamentos duplicados. Se os dados já estão no mesmo lugar e o problema é apenas uma etapa repetitiva, veja <Link href="/solucoes/automacao-de-processos" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando automatizar o processo</Link>.</p>
+              </div>
             </div>
-            <div className="mt-6 max-w-[46rem] text-base leading-7 text-grafite/70 lg:col-span-7 lg:col-start-6 lg:mt-0">
-              <p>Uma equipe registra conversas em um sistema e compromissos em outro. Antes de conectar, define quais dados são necessários, quem pode alterá-los e qual sistema é responsável por cada registro.</p>
-              <p className="mt-5">A integração passa a atualizar somente o que precisa atravessar o fluxo. Se o problema estiver nas tarefas repetidas dentro de uma mesma rotina, pode ser mais útil avaliar <Link href="/solucoes/automacao-de-processos" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando automatizar o processo</Link>.</p>
-            </div>
+            <div className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-start-1"><InterventionDiagram tone="reconcile" compact /></div>
           </div>
         </Container>
       </section>
 
-      <section className="section-space border-t border-[var(--color-border)] bg-[var(--color-paper-deep)]" aria-labelledby="integracoes-cta-heading">
+      <section className="section-space bg-[var(--color-paper-deep)]" aria-labelledby="integracoes-cta-heading">
         <Container>
           <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Conversa</p>
           <h2 id="integracoes-cta-heading" className="type-section-title mt-6 max-w-[67rem] text-balance text-grafite">
-            Onde sua equipe ainda faz a ponte entre sistemas?
+            Qual divergência sua equipe precisa corrigir toda semana?
           </h2>
-          <div className="mt-12 grid border-t border-[var(--color-border)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8">
-            <p className="type-lead max-w-[40rem] text-grafite/70 lg:col-span-6">Conte quais ferramentas usa e onde dados precisam ser copiados ou conferidos. Vamos avaliar uma conexão que reduza esse esforço.</p>
+          <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
+            <p className="type-lead max-w-[40rem] text-grafite/70 lg:col-span-6">Indique onde o dado nasce, onde diverge e quem precisa confiar nele. Isso ajuda a decidir se vale integrar, trocar uma ferramenta ou ajustar a rotina.</p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_integrations_click">{siteConfig.primaryCta}</Button>
+              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_integrations_click">Avaliar uma conexão entre sistemas</Button>
             </div>
           </div>
         </Container>

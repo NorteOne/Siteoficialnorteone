@@ -1,0 +1,102 @@
+.sheet {
+  --visual-ink: #0b2034;
+  --visual-sub: #48535e;
+  --visual-accent: #80502f;
+  --visual-rule: #9a8774;
+  --visual-line: #c2b8aa;
+  color: var(--visual-ink);
+  min-inline-size: 0;
+  margin: 0;
+  align-self: center;
+  padding-block: clamp(1rem, 2.5vw, 1.65rem);
+  border-block-start: 1px solid var(--visual-rule);
+}
+.night {
+  --visual-ink: #f4f1ea;
+  --visual-sub: #d8e1e8;
+  --visual-accent: #e2b28e;
+  --visual-rule: #8b776a;
+  --visual-line: #536677;
+}
+.sheet figcaption {
+  color: var(--visual-accent);
+  font-size: .73rem;
+  line-height: 1.45;
+  font-weight: 740;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.lanes { display: grid; min-inline-size: 0; gap: 1.35rem; margin-block-start: 1.12rem; }
+.lane { position: relative; min-inline-size: 0; }
+.laneLabel {
+  margin: 0 0 .74rem;
+  font-size: .8rem;
+  font-weight: 740;
+  color: var(--visual-accent);
+  line-height: 1.4;
+}
+.steps { display: grid; list-style: none; margin: 0; padding: 0; gap: .75rem; }
+.step {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: .7rem;
+  align-items: start;
+  position: relative;
+}
+.marker {
+  display: inline-flex;
+  align-items: flex-start;
+  padding-block-start: .28rem;
+  color: var(--visual-accent);
+  font-size: .66rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+}
+.stepCopy { min-inline-size: 0; overflow-wrap: break-word; }
+.stepCopy strong {
+  display: block;
+  color: var(--visual-ink);
+  font-size: clamp(1rem, 1.4vw, 1.26rem);
+  line-height: 1.28;
+  font-weight: 660;
+  letter-spacing: -.022em;
+}
+.stepCopy > span {
+  color: var(--visual-sub);
+  display: block;
+  margin-block-start: .23rem;
+  font-size: .875rem;
+  line-height: 1.43;
+}
+.ladder .step, .blueprint .step {
+  padding-block: .68rem;
+  border-block-start: 1px solid var(--visual-line);
+}
+.ladder .steps, .blueprint .steps { gap: 0; }
+.blueprint .step:nth-child(2) { margin-inline-start: min(5%, 1.4rem); }
+.blueprint .step:nth-child(3) { margin-inline-start: min(10%, 2.8rem); }
+.comparison .lane:nth-child(1) { border-inline-start: 1px dashed var(--visual-rule); padding-inline-start: .8rem; }
+.comparison .lane:nth-child(2) { border-inline-start: 2px solid var(--visual-accent); padding-inline-start: .8rem; }
+.note { color: var(--visual-sub); font-size: .82rem; line-height: 1.55; max-width: 61ch; margin-block-start: 1.2rem; }
+.method { margin-block-start: 1.35rem; padding-block-end: 0; }
+.method .step { grid-template-columns: .9rem minmax(0, 1fr); gap: .68rem; }
+.method .marker { font-size: 0; margin-block-start: .34rem; width: .52rem; height: .52rem; border: 1px solid var(--visual-accent); border-radius: 50%; }
+.method .step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: .23rem;
+  inset-block: 1rem -.58rem;
+  border-inline-start: 1px solid var(--visual-line);
+}
+@media (min-width: 680px) {
+  .method .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+  .method .step { display: block; padding-block-start: .78rem; border-block-start: 1px solid var(--visual-line); }
+  .method .step:not(:last-child)::after { display: none; }
+  .method .marker { position: absolute; inset: -.28rem auto auto 0; margin: 0; background: var(--color-paper); }
+  .comparison .lanes { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+}
+@media (min-width: 900px) {
+  .blueprint { grid-row: 1; grid-column: 1; }
+}

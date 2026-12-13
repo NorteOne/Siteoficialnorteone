@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Mail, MessageCircle } from "lucide-react";
+import { socialImage, socialLocale } from "@/app/social-metadata";
+import { ArrowDown, Mail } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { getWhatsAppLink, siteConfig } from "@/lib/site-config";
+import styles from "./contato.module.css";
 
 const pageTitle = "Converse sobre sua operação";
 const pageDescription =
@@ -14,51 +17,45 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: "/contato" },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: "/contato",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — soluções para empresas funcionarem melhor",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `Norte One — ${pageTitle}`,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
 const nextSteps = [
   {
     number: "01",
-    title: "Entendemos seu cenário.",
+    title: "Entendemos a situação",
     description:
-      "O ponto de partida é entender como a situação aparece no trabalho real.",
+      "O relato mostra em que parte da empresa o trabalho perde ritmo e quem é afetado.",
   },
   {
     number: "02",
-    title: "Esclarecemos os pontos importantes.",
+    title: "Esclarecemos o necessário",
     description:
-      "Se algo ainda não estiver claro, aprofundamos a conversa antes de sugerir caminhos.",
+      "Se faltar contexto, usamos o canal informado para entender melhor a situação.",
   },
   {
     number: "03",
-    title: "Avaliamos o próximo passo.",
+    title: "Combinamos como seguir",
     description:
-      "Avaliamos a oportunidade e indicamos como aprofundar a análise ou discutir uma proposta de trabalho.",
+      "Se pudermos ajudar, conversamos sobre o próximo passo e o que seria necessário para definir um escopo.",
   },
 ];
 
 export default function ContatoPage() {
   return (
-    <>
+    <div className={styles.page}>
       <BreadcrumbJsonLd
         items={[
           { name: "Início", url: siteConfig.url },
@@ -66,151 +63,77 @@ export default function ContatoPage() {
         ]}
       />
 
-      <section
-        className="section-space border-t border-[var(--color-border-on-dark)] bg-azul-noturno text-off-white"
-        aria-labelledby="contato-hero-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-9">
-              <p className="editorial-kicker">
-                Primeira conversa
-              </p>
-              <h1
-                id="contato-hero-heading"
-                className="type-page-title mt-8 max-w-[68rem] text-balance"
-              >
-                Sua empresa pode operar melhor. Vamos descobrir por onde começar?
-              </h1>
-            </div>
-
-            <p className="type-lead max-w-[37rem] border-t border-[var(--color-border-on-dark)] pt-7 text-azul-nevoa/85 lg:col-span-5 lg:col-start-8 lg:mt-4 lg:pt-8">
-              Conte quais processos estão dificultando a rotina da sua empresa.
-              Vamos entender seu cenário e identificar oportunidades de melhoria
-              com tecnologia, automação e soluções sob medida.
+      <section className={styles.hero} aria-labelledby="contato-hero-heading">
+        <Container className={styles.heroGrid}>
+          <div>
+            <p className={styles.kicker}>Primeira conversa</p>
+            <h1 id="contato-hero-heading">Conte o que <span>precisa mudar.</span></h1>
+            <p className={styles.heroLead}>
+              Você pode começar com um exemplo da rotina. Use o WhatsApp para abrir a conversa
+              ou o formulário se preferir deixar o contexto por escrito.
             </p>
           </div>
+
+          <div className={styles.actions}>
+            <Button
+              href={getWhatsAppLink()}
+              variant="accent"
+              size="lg"
+              data-measurement="contact-hero"
+              className={styles.whatsapp}
+            >
+              Conversar no WhatsApp
+            </Button>
+            <a href="#formulario-heading" data-measurement="contact-hero" className={styles.jump}>
+              Escrever pelo formulário <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
         </Container>
       </section>
 
-      <section
-        className="section-space-generous bg-[var(--color-paper)]"
-        aria-labelledby="formulario-heading"
-        data-whatsapp-hide
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-x-8">
-            <aside className="lg:col-span-4">
-              <p className="editorial-kicker">
-                Um ponto de partida simples
-              </p>
-              <p className="type-statement mt-6 max-w-[28rem] text-azul-profundo">
-                Descreva a situação como ela aparece hoje. Nós ajudamos a
-                organizar o restante.
-              </p>
+      <section className={styles.formSection} aria-labelledby="formulario-heading" data-whatsapp-hide>
+        <Container className={styles.formGrid}>
+          <div className={styles.formIntro}>
+            <p className={styles.kicker}>Seu contexto</p>
+            <h2 id="formulario-heading" tabIndex={-1}>Um exemplo já ajuda.</h2>
+            <p className={styles.copy}>
+              Diga onde o problema acontece, com que frequência e o que ele impede a equipe de fazer.
+              Para este primeiro contato, dispense dados de clientes ou documentos internos.
+            </p>
+            <div className={styles.mailChannel}>
+              <p>Prefere escrever por e-mail?</p>
+              <a href={`mailto:${siteConfig.contact.email}`} className={styles.mail}>
+                <Mail size={18} aria-hidden="true" />
+                {siteConfig.contact.email}
+              </a>
+            </div>
+          </div>
 
-              <div className="mt-10 max-w-[27rem] border-t border-[var(--color-border)] pt-7 sm:mt-12">
-                <p className="text-sm leading-6 text-grafite/65">
-                  Escolha o canal mais conveniente. Você pode usar o formulário,
-                  conversar pelo WhatsApp ou escrever por e-mail.
-                </p>
-                <div className="mt-5 flex flex-col items-start gap-4">
-                  <a
-                    href={getWhatsAppLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-event="whatsapp_click"
-                    className="inline-flex min-h-11 items-center gap-3 font-medium text-azul-profundo underline-offset-4 transition-colors hover:text-cobre-ink hover:underline"
-                  >
-                    <MessageCircle
-                      size={19}
-                      className="text-cobre"
-                      aria-hidden="true"
-                    />
-                    Iniciar conversa no WhatsApp
-                  </a>
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="inline-flex min-h-11 items-center gap-3 break-all font-medium text-azul-profundo underline-offset-4 transition-colors hover:text-cobre-ink hover:underline"
-                  >
-                    <Mail
-                      size={19}
-                      className="shrink-0 text-cobre"
-                      aria-hidden="true"
-                    />
-                    {siteConfig.contact.email}
-                  </a>
+          <div className={styles.form}>
+            <ContactForm />
+          </div>
+        </Container>
+      </section>
+
+      <section className={styles.after} aria-labelledby="depois-do-envio-heading">
+        <Container className={styles.afterGrid}>
+          <div>
+            <p className={styles.kicker}>Depois do envio</p>
+            <h2 id="depois-do-envio-heading">O que acontece depois do contato?</h2>
+          </div>
+          <ol className={styles.steps} role="list">
+            {nextSteps.map((step) => (
+              <li key={step.number}>
+                <span aria-hidden="true">{step.number}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
                 </div>
-              </div>
-
-              <p className="mt-8 max-w-[27rem] text-sm leading-6 text-grafite/70">
-                Não é necessário preparar um diagnóstico ou escolher uma tecnologia.
-              </p>
-            </aside>
-
-            <div className="lg:col-span-7 lg:col-start-6">
-              <p className="editorial-kicker">
-                Seu contexto
-              </p>
-              <h2
-                id="formulario-heading"
-                className="type-section-title mt-6 text-grafite"
-              >
-                Conte o que sua empresa precisa melhorar.
-              </h2>
-              <p className="type-lead mt-5 max-w-[41rem] text-grafite/70">
-                Você não precisa conhecer a solução técnica. Basta explicar o
-                que está acontecendo hoje.
-              </p>
-              <div className="mt-9 sm:mt-10">
-                <ContactForm />
-              </div>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
-
-      <section
-        className="section-space border-t border-[var(--color-border)] bg-[var(--color-paper-deep)]"
-        aria-labelledby="depois-do-envio-heading"
-      >
-        <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-4">
-              <p className="editorial-kicker">
-                Depois do envio
-              </p>
-              <h2
-                id="depois-do-envio-heading"
-                className="type-section-title mt-6 max-w-[29rem] text-grafite"
-              >
-                A conversa avança com critério.
-              </h2>
-            </div>
-
-            <ol className="border-t border-[var(--color-border)] lg:col-span-7 lg:col-start-6">
-              {nextSteps.map((step) => (
-                <li
-                  key={step.number}
-                  className="grid gap-3 border-b border-[var(--color-border)] py-7 sm:grid-cols-[3rem_1fr] sm:gap-x-5 sm:py-8"
-                >
-                  <span className="text-xs font-semibold text-cobre-ink">
-                    {step.number}
-                  </span>
-                  <div>
-                    <h3 className="type-item-title text-azul-profundo">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 max-w-[37rem] text-sm leading-6 text-grafite/65 sm:text-base sm:leading-7">
-                      {step.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
-    </>
+    </div>
   );
 }

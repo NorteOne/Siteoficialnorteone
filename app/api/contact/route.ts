@@ -150,7 +150,9 @@ export async function POST(request: Request) {
   void website;
   void consent;
 
-  if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL_TO) {
+  // The private QA preview must never call Resend, even with inherited env vars.
+  if (process.env.SITE04_LOCAL_PREVIEW === "1" ||
+      !process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL_TO) {
     console.error("[contact] envio de e-mail não configurado");
     return NextResponse.json(
       {

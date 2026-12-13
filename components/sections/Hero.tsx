@@ -24,8 +24,8 @@ export function Hero() {
 
         <div className="grid gap-6 sm:gap-7 lg:col-span-7 lg:row-start-3">
           <p className="type-lead max-w-[37rem] text-azul-nevoa/82">
-            Unimos negócio, processos e tecnologia para reduzir retrabalho:
-            software, automação, integrações e IA onde podem gerar impacto.
+            Identificamos onde a rotina consome tempo, enfraquece a margem ou
+            atrasa decisões. Depois, colocamos a melhoria em operação.
           </p>
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7">
             <Button
@@ -37,13 +37,12 @@ export function Hero() {
             >
               {siteConfig.primaryCta}
             </Button>
-            <Link href="/solucoes" className="inline-flex min-h-11 items-center text-sm font-semibold text-off-white underline decoration-cobre/60 underline-offset-4 hover:decoration-cobre">
-              Entender as soluções
+            <Link href="/como-trabalhamos" className="inline-flex min-h-11 items-center text-sm font-semibold text-off-white underline decoration-cobre/60 underline-offset-4 hover:decoration-cobre">
+              Conhecer o método
             </Link>
           </div>
           <p className="max-w-[35rem] text-sm leading-6 text-azul-nevoa/75">
-            Uma primeira conversa para entender o cenário e identificar uma
-            oportunidade real de melhoria.
+            A conversa começa pelo problema, não pela escolha de um sistema.
           </p>
         </div>
       </Container>

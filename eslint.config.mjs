@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Gerados dentro das cópias de release guardadas como evidência.
+    "output/**/.next/**",
+    "output/**/next-env.d.ts",
+    // Saídas automáticas de testes; não excluir a árvore output inteira.
+    "coverage/**",
+    ".playwright-cli/**",
   ]),
 ]);
 

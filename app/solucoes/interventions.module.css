@@ -1,0 +1,99 @@
+.hero {
+  --i-accent: #e2b28e;
+  background: var(--color-azul-noturno);
+  color: var(--color-off-white);
+  padding-block: clamp(2rem, 5.5vw, 5rem) clamp(3.1rem, 6vw, 6.5rem);
+}
+.label {
+  color: var(--i-accent, var(--color-cobre-ink));
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.breadcrumb { margin-block-end: clamp(1.5rem, 4vw, 2.75rem); font-size: .83rem; }
+.breadcrumb ol { display: flex; gap: .5rem .7rem; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; align-items: center; }
+.breadcrumb li { display: flex; align-items: center; gap: .7rem; }
+.breadcrumb li + li::before { content: ""; width: .32rem; height: .32rem; transform: rotate(45deg); border-top: 1px solid #e2b28e; border-right: 1px solid #e2b28e; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .24em; }
+.spread { display: grid; gap: clamp(1.6rem, 5vw, 5rem); align-items: center; }
+.spread > * { min-width: 0; }
+.copy h1 {
+  color: inherit;
+  margin: .75rem 0 0;
+  font: 720 clamp(2.4rem, 5.05vw, 5.35rem)/1.02 var(--font-display);
+  letter-spacing: -.063em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.lead { color: #d8e1e8; margin: 1.12rem 0 0; max-width: 52ch; font-size: clamp(1rem,1.42vw,1.16rem); line-height: 1.62; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; margin-top: clamp(1.15rem, 2.7vw, 2rem); }
+.actions > * { max-width: 100%; }
+.figure { margin: 0; align-self: center; min-width: 0; }
+.figure figcaption { color: var(--color-cinza-pedra); margin-top: .55rem; font-size: .72rem; line-height: 1.45; }
+.hero .figure figcaption, .portfolioBlock .figure figcaption { color: #d8e1e8; }
+.frame, .wide { overflow: hidden; position: relative; background: var(--color-azul-profundo-2); }
+.frame { aspect-ratio: 5 / 4; }
+.wide { aspect-ratio: 16 / 9; }
+.frame img, .wide img { object-fit: cover; }
+.connection .wide { aspect-ratio: 3 / 2; }
+.readout { background: var(--color-paper-deep); color: var(--color-azul-profundo); padding-block: clamp(2.4rem, 5.1vw, 4.4rem); }
+.readoutInner dl { display: grid; gap: 1.4rem 2.7rem; margin-top: 1.35rem; }
+.readoutInner dt { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.13rem; }
+.readoutInner dt span { color: var(--color-cobre-ink); padding-top: .2rem; font: 650 .72rem/1.2 var(--font-display); }
+.readoutInner dd { margin: .3rem 0 0; color: #515861; max-width: 39ch; font-size: .94rem; line-height: 1.55; }
+.pathLink { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #e2b28e; }
+.pathLink svg { flex: none; color: #e2b28e; }
+.pathLink:hover { color: #e2b28e; }
+.portfolioBlock { --i-accent: #e2b28e; color: var(--color-off-white); background: var(--color-azul-noturno); }
+.portfolioItems { display: grid; list-style: none; margin: clamp(2.4rem, 5.5vw, 5.2rem) 0 0; padding: 0; row-gap: clamp(2.4rem, 6vw, 6rem); }
+.portfolioItems li { display: grid; gap: clamp(1.1rem,3.5vw,3rem); align-items: center; }
+.portfolioItems .portfolioBadge { display: inline-block; font-weight: 650; font-size: clamp(1.3rem, 3.3vw, 2.25rem); line-height: 1.2; letter-spacing: -.05em; color: #e2b28e; }
+.portfolioItems h3 { margin-top: .35rem; font: 690 clamp(1.65rem,3.3vw,3.2rem)/1.08 var(--font-display); letter-spacing: -.053em; }
+.portfolioItems p { margin-top: .65rem; color: #d8e1e8; line-height: 1.6; max-width: 55ch; }
+.portfolioItems .portfolioCue { display: block; margin-top: .7rem; font-size: .84rem; color: #e2b28e; }
+.hasImage .wide { aspect-ratio: 3 / 2; }
+@media (min-width: 640px) {
+  .readoutInner dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 900px) {
+  .spread { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .portfolio .spread { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+  .automation .spread { grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr); }
+  .automation .frame { aspect-ratio: 4 / 5; max-height: 650px; }
+  .connection .spread { grid-template-columns: minmax(0,1fr); gap: 2.6rem; }
+  .connection .copy { display: grid; grid-template-columns: minmax(0,1.28fr) minmax(0,.72fr); align-items: end; column-gap: 3rem; }
+  .connection .copy .label { grid-column: 1 / -1; }
+  .connection .copy .lead { grid-column: 2; align-self: end; }
+  .connection .wide { aspect-ratio: 2.55 / 1; }
+  .software .spread { grid-template-columns: minmax(0,1.09fr) minmax(0,1fr); }
+  .software .copy { grid-column: 2; grid-row: 1; }
+  .software .figure { grid-column: 1; grid-row: 1; }
+  .software .frame { aspect-ratio: 1 / 1; }
+  .readoutInner { display: grid; grid-template-columns: minmax(0, .34fr) minmax(0, 1fr); gap: 2rem; }
+  .readoutInner dl { margin-top: 0; }
+  .hasImage { grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); }
+  .hasImage:nth-child(even) > div { grid-column: 2; grid-row: 1; }
+  .hasImage:nth-child(even) > figure { grid-column: 1; grid-row: 1; }
+  .portfolioItems li:not(.hasImage) { max-width: 60ch; margin-left: 9%; }
+  .portfolioItems li:last-child { margin-left: 25%; }
+}
+
+.diagram { margin: 0; min-inline-size: 0; align-self: center; padding-block: clamp(1rem,3vw,2rem); border-block: 1px solid color-mix(in srgb,currentColor 28%,transparent); }
+.diagram figcaption { font-size: .72rem; letter-spacing: .11em; text-transform: uppercase; font-weight: 800; line-height: 1.4; }
+.hero .diagram figcaption, .portfolioBlock .diagram figcaption { color: #e2b28e; }
+.diagram ol { list-style: none; margin: clamp(.8rem,2.3vw,1.7rem) 0 0; padding: 0; display: grid; gap: .08rem; }
+.diagram ol > li { min-inline-size: 0; display: grid; grid-template-columns: 1.65rem minmax(0,1fr); align-items: baseline; gap: .55rem; padding-block: .52rem; font: 700 clamp(1.28rem,3vw,3.35rem)/1.09 var(--font-display); letter-spacing: -.045em; }
+.diagram ol > li > span { font-size: .65rem; color: var(--color-cobre-ink); font-weight: 800; letter-spacing: .06em; }
+.hero .diagram ol > li > span, .portfolioBlock .diagram ol > li > span { color: #e2b28e; }
+.diagram.software ol { margin-inline-start: 5%; }
+.diagram.software li:nth-child(2) { margin-inline-start: 7%; }
+.diagram.software li:nth-child(3) { margin-inline-start: 14%; }
+.diagram.compact ol > li { font-size: clamp(1.15rem,2.25vw,2.2rem); padding-block: .37rem; }
+.portfolioItems .diagram ol > li { display: grid; align-items: baseline; gap:.55rem; margin: 0; }
+@media(min-width: 900px) {
+  .connection.diagram ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: min(3vw,1.6rem); }
+  .connection.diagram ol > li + li { padding-inline-start: clamp(.4rem,2vw,1.6rem); border-inline-start: 1px solid color-mix(in srgb,currentColor 28%,transparent); }
+  .software .diagram { grid-column: 1; grid-row: 1; }
+}

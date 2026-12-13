@@ -44,7 +44,7 @@ export function WhatsAppButton() {
       window.removeEventListener("scroll", updateVisibility);
       window.removeEventListener("resize", updateVisibility);
     };
-  }, []);
+  }, [pathname]);
 
   if (!isVisible || pathname === "/contato") return null;
 
@@ -53,7 +53,7 @@ export function WhatsAppButton() {
       href={getWhatsAppLink()}
       target="_blank"
       rel="noopener noreferrer"
-      data-event="whatsapp_click"
+      data-measurement="floating"
       aria-label="Falar com a Norte One pelo WhatsApp"
       title="Falar com a Norte One pelo WhatsApp"
       className="fixed bottom-4 right-4 z-40 inline-flex size-12 items-center justify-center rounded-full border border-off-white/25 bg-azul-noturno text-off-white shadow-[var(--shadow-card-md)] transition-[color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-cobre hover:text-cobre sm:bottom-6 sm:right-6 sm:size-13"

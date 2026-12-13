@@ -4,30 +4,30 @@ const problemObservations = [
   {
     number: "01",
     category: "Dependência",
-    statement: "O trabalho para quando uma pessoa não está.",
+    statement: "Quando a pessoa-chave falta, a operação espera.",
     consequence:
-      "Conhecimento e decisões concentrados limitam a autonomia da equipe e tornam cada ausência um risco para prazos e clientes.",
+      "Aprovações ficam na fila, pedidos atrasam e a equipe depende de quem sabe onde encontrar a resposta.",
   },
   {
     number: "02",
     category: "Retrabalho",
-    statement: "Sua equipe copia e confere os mesmos dados.",
+    statement: "O mesmo pedido é digitado em mais de um lugar.",
     consequence:
-      "Tarefas repetitivas ocupam horas que poderiam ir para clientes, análise e execução. Cada cópia também abre espaço para erros.",
+      "A equipe perde tempo repetindo a entrada e corrigindo divergências. O volume cresce, mas o processo continua exigindo mais esforço por pedido.",
   },
   {
     number: "03",
-    category: "Informação",
-    statement: "Você tem dados, mas precisa juntá-los para decidir.",
+    category: "Controle",
+    statement: "Há registros, mas ninguém vê o pedido de ponta a ponta.",
     consequence:
-      "Planilhas, conversas e sistemas guardam versões diferentes. Decisões ficam mais lentas e desvios são percebidos tarde.",
+      "Quando status e responsáveis ficam espalhados, fica mais difícil saber o que está parado, por quê e quem deve agir.",
   },
   {
     number: "04",
-    category: "Atendimento",
-    statement: "Clientes esperam. Contatos ficam sem próximo passo.",
+    category: "Margem",
+    statement: "O faturamento sobe. O custo da operação só aparece depois.",
     consequence:
-      "Sem distribuição e acompanhamento claros, a equipe perde contexto e oportunidades comerciais podem deixar de avançar.",
+      "Devoluções, urgências e correções consomem horas. Sem separar o custo de atender do volume vendido, fica difícil decidir o que vale escalar.",
   },
 ];
 
@@ -48,13 +48,13 @@ export function Problems() {
               id="problemas-heading"
               className="type-section-title mt-6 max-w-[52rem] text-balance"
             >
-              Gargalos aparecem na rotina antes de aparecer no resultado.
+              Onde a operação perde tempo, controle e margem?
             </h2>
           </div>
 
           <p className="type-lead max-w-[32rem] self-end text-azul-nevoa/85 lg:col-span-4 lg:col-start-9">
-            Isolados, esses problemas parecem pequenos. Repetidos todos os
-            dias, consomem tempo, capacidade e oportunidades de negócio.
+            O sinal costuma aparecer no trabalho diário: um pedido parado,
+            uma correção que volta ou uma decisão adiada por falta de informação.
           </p>
         </div>
 
@@ -82,12 +82,12 @@ export function Problems() {
         <aside className="mt-12 border-t border-[var(--color-border-on-dark)] pt-8 sm:mt-16">
           <p className="editorial-kicker">O custo de deixar como está</p>
           <h3 className="type-item-title mt-5 max-w-[48rem]">
-            O gargalo não fica do mesmo tamanho quando a empresa cresce.
+            Crescer sem tratar o gargalo multiplica o trabalho.
           </h3>
           <p className="mt-4 max-w-[49rem] text-base leading-7 text-azul-nevoa/80">
-            Aumentar a demanda sem ajustar o processo pode ampliar o retrabalho,
-            a espera e a dependência de pessoas-chave. Investigar o impacto
-            ajuda a decidir o que merece mudar agora.
+            Para escolher onde agir, olhe frequência, minutos por ocorrência e
+            consequência para prazo ou cliente. O custo estimado dá contexto à
+            decisão, mas não substitui a validação na rotina.
           </p>
         </aside>
       </Container>

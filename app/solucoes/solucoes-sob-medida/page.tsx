@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { socialImage, socialLocale } from "@/app/social-metadata";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { InterventionHero, InterventionDiagram } from "../CinematicIntervention";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
@@ -15,42 +17,36 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: { canonical: pagePath },
   openGraph: {
+    ...socialLocale,
     type: "website",
     url: pagePath,
     title: `${pageTitle} | Norte One`,
     description: pageDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Norte One — desenvolvimento de software sob medida",
-      },
-    ],
+    images: [socialImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${pageTitle} | Norte One`,
     description: pageDescription,
-    images: ["/opengraph-image"],
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
 const alternatives = [
   {
-    title: "Fluxos específicos em um mesmo sistema",
+    title: "Regras próprias na etapa em que importam",
     description:
-      "Etapas centrais deixam de depender de planilhas paralelas e passam a seguir as regras da operação.",
+      "A ferramenta ajuda a aplicar limites, exceções e aprovações antes que um compromisso seja assumido.",
   },
   {
-    title: "Dados organizados para a gestão",
+    title: "Decisões que a equipe pode explicar",
     description:
-      "Registros, permissões e critérios definidos ajudam a acompanhar o trabalho com uma visão consistente.",
+      "Histórico e permissões deixam claro quem decidiu, com base em quais dados e qual regra estava em vigor.",
   },
   {
-    title: "Menos contornos no trabalho diário",
+    title: "Menos cálculo fora do fluxo",
     description:
-      "A ferramenta considera como sua equipe executa, decide e trata exceções, em vez de exigir adaptações em cada etapa.",
+      "Validações entram no momento certo em vez de depender de uma conferência no fim, quando corrigir custa mais.",
   },
   {
     title: "Continuidade com as ferramentas existentes",
@@ -61,7 +57,7 @@ const alternatives = [
 
 const investmentCriteria = [
   "Definir qual gargalo o software deve resolver e como avaliar a melhoria.",
-  "Comparar configuração, integração e desenvolvimento pelo custo total e pelo impacto esperado.",
+  "Comparar o custo total de ajustar, integrar ou construir: licenças, migração, treinamento e manutenção.",
   "Priorizar o fluxo central para começar com um escopo que a equipe consiga usar e validar.",
   "Estabelecer responsáveis por decisões, adoção e manutenção desde o início.",
 ];
@@ -95,7 +91,7 @@ const ownershipCosts = [
   },
   {
     title: "Manutenção e evolução",
-    description: "Corrigir falhas, atualizar dependências e priorizar melhorias contínuas.",
+    description: "Prever correções, hospedagem, atualizações e um ritmo sustentável de melhorias.",
   },
 ];
 
@@ -110,42 +106,20 @@ export default function SolucoesSobMedidaPage() {
         ]}
       />
 
-      <section className="section-space bg-azul-noturno text-off-white" aria-labelledby="software-heading">
-        <Container>
-          <nav aria-label="Navegação estrutural" className="text-sm text-azul-nevoa/75">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href="/" className="hover:text-off-white">Início</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/solucoes" className="hover:text-off-white">Soluções</Link></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-off-white">Software próprio</li>
-            </ol>
-          </nav>
-
-          <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-9">
-              <p className="text-xs font-semibold uppercase text-cobre sm:text-sm">Software sob medida</p>
-              <h1 id="software-heading" className="type-page-title mt-8 max-w-[68rem] text-balance">
-                Um sistema feito para o modo como sua empresa opera.
-              </h1>
-            </div>
-            <div className="border-t border-[var(--color-border-on-dark)] pt-7 lg:col-span-5 lg:col-start-8 lg:mt-8">
-              <p className="type-lead font-medium">
-                Quando ferramentas genéricas limitam um processo central, software sob medida pode criar uma base melhor para crescer.
-              </p>
-              <p className="mt-5 text-base leading-7 text-azul-nevoa/80">
-                A Norte One mapeia a necessidade, define prioridades e desenvolve a solução com quem vai usá-la, considerando integração e manutenção.
-              </p>
-              <Link
-                href="/contato"
-                className="mt-5 inline-flex min-h-11 items-center font-semibold text-off-white underline decoration-cobre underline-offset-4 hover:decoration-off-white"
-              >
-                Conversar sobre a operação
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <InterventionHero
+        edition="software"
+        id="software-heading"
+        eyebrow="Software sob medida"
+        breadcrumb="Software próprio"
+        title="Software próprio só quando a operação pede."
+        description="Considere desenvolver quando ferramentas disponíveis deixam de fora uma regra decisiva e recorrente. Compare o benefício de resolver essa lacuna com o custo de operar, manter e evoluir um sistema próprio."
+        decisionTitle="Antes de desenvolver"
+        decisions={[
+          ["O que falta", "Identificar a regra ou atividade que as ferramentas atuais não atendem."],
+          ["O que fica", "Preservar as partes úteis e comparar ajuste, integração e desenvolvimento."],
+          ["Como validar", "Definir o primeiro fluxo, quem vai usar e como verificar a melhoria."],
+        ]}
+      />
 
       <section className="section-space-generous bg-[var(--color-paper)]" aria-labelledby="nao-construir-heading" data-whatsapp-hide>
         <Container>
@@ -153,16 +127,16 @@ export default function SolucoesSobMedidaPage() {
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Resultado na rotina</p>
               <h2 id="nao-construir-heading" className="type-section-title mt-5 max-w-[43rem] text-balance text-grafite">
-                A operação deixa de depender dos limites da ferramenta.
+                Quando o sistema não comporta a regra, a empresa improvisa.
               </h2>
               <p className="mt-7 max-w-[35rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8">
-                Sistemas internos e fluxos sob medida organizam atividades específicas que hoje exigem controles paralelos e conferências manuais.
+                Uma planilha complementar pode ser suficiente. O investimento começa a se justificar quando o improviso recorrente compromete prazos, aprovações ou decisões que afetam a entrega.
               </p>
             </div>
 
-            <ol className="border-t border-[var(--color-border)] lg:col-span-6 lg:col-start-7">
+            <ol className="lg:col-span-6 lg:col-start-7">
               {alternatives.map((alternative, index) => (
-                <li key={alternative.title} className="grid gap-3 border-b border-[var(--color-border)] py-7 sm:grid-cols-[3rem_1fr] sm:gap-x-5">
+                <li key={alternative.title} className="grid gap-3 py-7 sm:grid-cols-[3rem_1fr] sm:gap-x-5">
                   <span className="text-xs font-semibold text-cobre-ink">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="type-item-title text-grafite">{alternative.title}</h3>
@@ -179,19 +153,19 @@ export default function SolucoesSobMedidaPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase text-cobre sm:text-sm">Decisão de investimento</p>
+              <p className="text-xs font-semibold uppercase text-cobre-claro sm:text-sm">Decisão de investimento</p>
               <h2 id="quando-nao-heading" className="type-section-title mt-5 max-w-[42rem] text-balance">
-                Um escopo orientado ao ganho operacional.
+                Teste primeiro a regra que justifica o projeto.
               </h2>
               <p className="mt-7 max-w-[35rem] text-base leading-7 text-azul-nevoa/80 sm:text-lg sm:leading-8">
-                Nem toda lacuna exige desenvolvimento. Comparamos alternativas e priorizamos o que justifica uma solução própria.
+                O primeiro escopo precisa ser pequeno o bastante para validar uma rotina real e importante o bastante para orientar a decisão de continuar.
               </p>
             </div>
 
-            <ol className="border-t border-[var(--color-border-on-dark)] lg:col-span-6 lg:col-start-7">
+            <ol className="min-w-0 lg:col-span-6 lg:col-start-7 gap-y-5 gap-x-8">
               {investmentCriteria.map((reason, index) => (
-                <li key={reason} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-[var(--color-border-on-dark)] py-6">
-                  <span className="text-xs font-semibold text-cobre">{String(index + 1).padStart(2, "0")}</span>
+                <li key={reason} className="grid grid-cols-[2rem_1fr] gap-3 py-5">
+                  <span aria-hidden="true" className="text-sm font-bold tabular-nums text-cobre-claro">{String(index + 1).padStart(2, "0")}</span>
                   <p className="text-base leading-7 text-azul-nevoa/90">{reason}</p>
                 </li>
               ))}
@@ -209,11 +183,13 @@ export default function SolucoesSobMedidaPage() {
             </h2>
           </div>
 
-          <dl className="mt-14 border-t border-[var(--color-border)] sm:mt-16 lg:mt-20">
+          <dl className="mt-14 sm:mt-16 lg:mt-20">
             {reasonsToConsider.map((reason, index) => (
-              <div key={reason.title} className="grid gap-4 border-b border-[var(--color-border)] py-8 sm:grid-cols-12 sm:gap-x-8 sm:py-9">
-                <span className="text-xs font-semibold text-cobre-ink sm:col-span-1">{String(index + 1).padStart(2, "0")}</span>
-                <dt className="type-item-title text-grafite sm:col-span-5">{reason.title}</dt>
+              <div key={reason.title} className="grid gap-4 py-8 sm:grid-cols-12 sm:gap-x-8 sm:py-9">
+                <dt className="grid gap-4 sm:col-span-6 sm:grid-cols-6 sm:gap-x-8">
+                  <span aria-hidden="true" className="text-xs font-semibold text-cobre-ink">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="type-item-title text-grafite sm:col-span-5">{reason.title}</span>
+                </dt>
                 <dd className="max-w-[36rem] text-sm leading-6 text-grafite/70 sm:col-span-5 sm:col-start-8 sm:text-base sm:leading-7">{reason.description}</dd>
               </div>
             ))}
@@ -227,16 +203,16 @@ export default function SolucoesSobMedidaPage() {
             <div className="min-w-0 lg:col-span-5">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Custo total</p>
               <h2 id="custo-heading" className="type-section-title mt-5 max-w-[42rem] text-balance text-grafite">
-                Planejar o uso, a manutenção e a evolução.
+                O custo do software não termina na entrega.
               </h2>
               <p className="mt-7 max-w-[35rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8">
-                A decisão precisa considerar todo o período em que a ferramenta será usada, alterada e protegida.
+                Além do desenvolvimento, orce implantação, migração, suporte e atualizações. Combine quem pode manter o código e como os dados poderão ser exportados se houver troca de fornecedor.
               </p>
             </div>
 
-            <dl className="min-w-0 border-t border-[var(--color-border)] lg:col-span-6 lg:col-start-7">
+            <dl className="min-w-0 lg:col-span-6 lg:col-start-7">
               {ownershipCosts.map((cost) => (
-                <div key={cost.title} className="grid gap-3 border-b border-[var(--color-border)] py-7 sm:grid-cols-5 sm:gap-x-8">
+                <div key={cost.title} className="grid gap-3 py-7 sm:grid-cols-5 sm:gap-x-8">
                   <dt className="type-item-title text-grafite sm:col-span-2">{cost.title}</dt>
                   <dd className="text-sm leading-6 text-grafite/70 sm:col-span-3 sm:text-base sm:leading-7">{cost.description}</dd>
                 </div>
@@ -248,32 +224,33 @@ export default function SolucoesSobMedidaPage() {
 
       <section className="section-space bg-[var(--color-paper)]" aria-labelledby="perguntas-heading">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-10">
+            <div className="min-w-0 lg:col-span-6">
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Situação hipotética</p>
               <h2 id="perguntas-heading" className="type-section-title mt-5 max-w-[42rem] text-balance text-grafite">
-                Um fluxo central vive em cinco controles paralelos.
+                O orçamento prometeu um prazo que a produção não consegue cumprir.
               </h2>
+              <div className="mt-5 text-base leading-7 text-grafite/80">
+              <p>Uma empresa produz encomendas com combinações específicas de medidas, materiais e etapas. Se o sistema só registra itens de catálogo, a equipe estima capacidade em planilhas e pode prometer uma data inviável.</p>
+              <p className="mt-5">Vale testar primeiro um único tipo de encomenda e confirmar se prazo e restrições são validados antes do envio do orçamento. Se as regras já existem nas ferramentas e o problema está apenas entre elas, avalie primeiro <Link href="/solucoes/integracoes" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">uma integração</Link>.</p>
+              </div>
             </div>
-            <div className="max-w-[46rem] text-base leading-7 text-grafite/70 lg:col-span-7 lg:col-start-6">
-              <p>Uma operação adaptou ferramentas prontas durante anos. Mesmo depois de simplificar etapas e conectar dados, a atividade que define seu trabalho ainda depende de planilhas e conferências fora dos sistemas.</p>
-              <p className="mt-5">Construir pode fazer sentido se essa lacuna for estável, central e custosa o bastante para justificar propriedade contínua. Se as ferramentas já funcionam e o problema está apenas entre elas, vale avaliar primeiro <Link href="/solucoes/integracoes" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">uma integração</Link>.</p>
-            </div>
+            <div className="min-w-0 lg:col-span-7"><InterventionDiagram tone="criteria" compact /></div>
           </div>
 
         </Container>
       </section>
 
-      <section className="section-space border-t border-[var(--color-border)] bg-[var(--color-paper-deep)]" aria-labelledby="software-cta-heading">
+      <section className="section-space bg-[var(--color-paper-deep)]" aria-labelledby="software-cta-heading">
         <Container>
           <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Conversa</p>
           <h2 id="software-cta-heading" className="type-section-title mt-6 max-w-[67rem] text-balance text-grafite">
-            Qual processo sua ferramenta atual não consegue acompanhar?
+            Que regra sua ferramenta atual não consegue aplicar?
           </h2>
-          <div className="mt-12 grid border-t border-[var(--color-border)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8">
-            <p className="max-w-[40rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8 lg:col-span-6">Conte o que sua equipe precisa fazer fora dos sistemas. Vamos avaliar a lacuna, as alternativas e o escopo adequado para resolvê-la.</p>
+          <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
+            <p className="max-w-[40rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8 lg:col-span-6">Descreva a regra e o que acontece quando ela falha. Com isso, dá para comparar uma adaptação, uma integração e um sistema próprio.</p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_custom_software_click">{siteConfig.primaryCta}</Button>
+              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_custom_software_click">Avaliar a necessidade de software próprio</Button>
             </div>
           </div>
         </Container>

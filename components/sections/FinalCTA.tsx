@@ -22,8 +22,9 @@ export function FinalCTA() {
 
         <div className="mt-12 grid border-t border-[var(--color-border-on-dark)] pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-12 lg:gap-x-8 lg:pt-12">
           <p className="type-lead max-w-[39rem] text-azul-nevoa/80 lg:col-span-6">
-            Conte o que trava a rotina, consome tempo ou dificulta o crescimento.
-            Vamos entender o cenário e avaliar um próximo passo concreto.
+            Conte qual rotina está custando tempo, margem ou controle. Não
+            precisa chegar com uma solução definida: começamos pelo cenário e
+            avaliamos o próximo passo.
           </p>
           <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
             <Button

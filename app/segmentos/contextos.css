@@ -1,0 +1,202 @@
+/* Contextos · um ensaio fotográfico sobre o percurso do trabalho. */
+.ctx-page {
+  --ctx-ink: var(--color-azul-profundo);
+  --ctx-body: #515861;
+  --ctx-copper: var(--color-cobre-ink);
+  color: var(--ctx-ink);
+}
+.ctx-paper { background: var(--color-paper); }
+.ctx-stone { background: var(--color-paper-deep); }
+.ctx-dark {
+  --ctx-ink: var(--color-off-white);
+  --ctx-body: var(--color-azul-nevoa);
+  --ctx-copper: #e2b28e;
+  color: var(--ctx-ink);
+  background: var(--color-azul-noturno);
+}
+.ctx-hero {
+  padding-block: clamp(2.75rem, 6.4vw, 6.75rem) clamp(2rem, 4vw, 4rem);
+}
+.ctx-section { padding-block: clamp(3.625rem, 7vw, 7rem); }
+.ctx-hero-grid, .ctx-intro, .ctx-market, .ctx-duo, .ctx-diagnostic, .ctx-closing {
+  display: grid;
+  gap: clamp(1.75rem, 4.7vw, 4.75rem);
+}
+.ctx-hero-grid > *, .ctx-intro > *, .ctx-market > *, .ctx-duo > *, .ctx-diagnostic > *, .ctx-closing > * { min-inline-size: 0; }
+.ctx-label {
+  color: var(--ctx-copper);
+  font-size: .73rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: .095em;
+}
+.ctx-hero h1 {
+  margin-block-start: .95rem;
+  max-inline-size: 13ch;
+  font: 700 clamp(2.15rem, 4.7vw, 4.75rem)/1.04 var(--font-display);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.ctx-hero h1 span { color: #efd4bc; display: block; margin-block-start: .13em; }
+.ctx-lead {
+  color: var(--ctx-body);
+  max-inline-size: 48ch;
+  font-size: clamp(1rem, 1.45vw, 1.17rem);
+  line-height: 1.65;
+}
+.ctx-hero .ctx-lead { margin-block-start: 1.3rem; }
+.ctx-link {
+  color: inherit;
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin-block-start: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: var(--ctx-copper);
+  font-size: .94rem;
+  font-weight: 750;
+}
+.ctx-link svg { flex: none; color: var(--ctx-copper); }
+.ctx-link:hover { color: var(--ctx-copper); }
+.ctx-link:focus-visible, .ctx-dark a:focus-visible { outline-color: var(--ctx-copper); }
+.ctx-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-azul-profundo-2);
+  aspect-ratio: 4 / 3;
+}
+.ctx-image img { object-fit: cover; }
+.ctx-image--gestao { aspect-ratio: 4 / 3; }
+.ctx-image--gestao img { object-position: 64% 54%; }
+.ctx-hero-figure { margin: 0; }
+.ctx-hero-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1.25rem;
+  padding-block-start: .7rem;
+  color: var(--ctx-body);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.ctx-hero-figure figcaption span:first-child { color: var(--ctx-copper); font-weight: 800; }
+.ctx-display {
+  margin-block-start: .8rem;
+  max-inline-size: 19ch;
+  font: 700 clamp(2rem, 4.2vw, 4.25rem)/1.07 var(--font-display);
+  letter-spacing: -.057em;
+  text-wrap: balance;
+}
+#variacoes-heading { scroll-margin-block-start: 2rem; }
+.ctx-intro { align-items: end; }
+.ctx-management, .ctx-market, .ctx-dispatch { margin-block-start: clamp(3rem, 6.7vw, 6rem); }
+.ctx-management {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 5vw, 5rem);
+  margin-inline-start: min(6vw, 3rem);
+}
+.ctx-folio {
+  font: 700 clamp(2.3rem, 6.5vw, 6rem)/.95 var(--font-display);
+  letter-spacing: -.08em;
+  color: var(--ctx-copper);
+}
+.ctx-subject h3 {
+  margin-block-start: .45rem;
+  max-inline-size: 21ch;
+  font: 700 clamp(1.55rem, 3vw, 3rem)/1.12 var(--font-display);
+  letter-spacing: -.047em;
+  text-wrap: pretty;
+}
+.ctx-flow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .35rem;
+  margin-block-start: .95rem;
+  color: var(--ctx-copper);
+  font-size: .82rem;
+  font-weight: 780;
+  line-height: 1.4;
+}
+.ctx-arrow { display: inline-block; margin-inline-end: .35rem; vertical-align: -.12em; }
+.ctx-body {
+  color: var(--ctx-body);
+  margin-block-start: .6rem;
+  max-inline-size: 49ch;
+  font-size: clamp(.95rem, 1.35vw, 1.04rem);
+  line-height: 1.64;
+}
+.ctx-market { align-items: center; }
+.ctx-image--comercio { aspect-ratio: 5 / 4; }
+.ctx-image--comercio img { object-position: 63% 62%; }
+.ctx-duo { margin-block-start: clamp(3.5rem, 8vw, 7rem); }
+.ctx-duo article .ctx-subject { margin-block-start: 1.25rem; }
+.ctx-image--financeiro { aspect-ratio: 5 / 4; }
+.ctx-image--financeiro img { object-position: 65% 50%; }
+.ctx-image--saude { aspect-ratio: 4 / 3; }
+.ctx-image--saude img { object-position: 65% 54%; }
+.ctx-ops-heading .ctx-display { max-inline-size: 23ch; }
+.ctx-dispatch { margin-block-start: clamp(1.85rem, 4vw, 3.5rem); }
+.ctx-dispatch .ctx-subject { margin-block-start: clamp(1.35rem, 3vw, 2.5rem); }
+.ctx-image--logistica { aspect-ratio: 5 / 3; }
+.ctx-image--logistica img { object-position: 54% 61%; }
+.ctx-image--agro { aspect-ratio: 3 / 2; }
+.ctx-image--agro img { object-position: 63% 54%; }
+.ctx-image--industria { aspect-ratio: 5 / 4; }
+.ctx-image--industria img { object-position: 67% 54%; }
+.ctx-diagnostic dl { display: grid; align-content: center; gap: 1.4rem; }
+.ctx-diagnostic dt { font-size: 1.125rem; font-weight: 800; }
+.ctx-diagnostic dd { color: var(--ctx-body); margin-block-start: .25rem; line-height: 1.55; }
+.ctx-closing .ctx-lead { margin-block-end: 1.3rem; }
+
+@media (min-width: 880px) {
+  .ctx-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; }
+  .ctx-intro { grid-template-columns: minmax(0, 1.33fr) minmax(0, .67fr); }
+  .ctx-market { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); }
+  .ctx-management { margin-inline: auto 0; max-inline-size: 70%; }
+  .ctx-relationships {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    max-inline-size: 90%;
+    margin-inline: auto;
+    gap: clamp(2rem, 8vw, 9rem);
+  }
+  .ctx-relationships article:last-child { padding-block-start: clamp(2rem, 7vw, 7rem); }
+  .ctx-dispatch .ctx-subject { margin-inline-start: 33%; max-inline-size: 48%; }
+  .ctx-image--logistica { aspect-ratio: 11 / 4; }
+  .ctx-production {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+    align-items: center;
+    gap: clamp(2rem, 8vw, 8rem);
+  }
+  .ctx-production article:first-child { padding-block-start: clamp(1.5rem, 5vw, 5rem); }
+  .ctx-diagnostic, .ctx-closing {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(2rem, 8vw, 8rem);
+  }
+}
+
+/* As notas setoriais usam fólio e percurso textual em vez de repetir as cenas da Home. */
+.ctx-image--contextos img { object-position: 55% 52%; }
+.ctx-management { margin-inline-start: 0; }
+.ctx-management, .ctx-market, .ctx-dispatch, .ctx-duo article {
+  display: grid;
+  grid-template-columns: minmax(2.1rem, .28fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(.8rem,3vw,2.4rem);
+}
+.ctx-management .ctx-subject, .ctx-duo article .ctx-subject, .ctx-dispatch .ctx-subject { margin: 0; max-inline-size:none; }
+.ctx-market, .ctx-dispatch { border-block-start: 1px solid var(--color-border); padding-block-start: clamp(1.4rem,4vw,3.6rem); }
+.ctx-dispatch { border-color: var(--color-border-on-dark); }
+.ctx-folio { font-size: clamp(1.6rem,4vw,3.75rem); line-height:1; font-variant-numeric:tabular-nums; }
+.ctx-duo { margin-block-start: clamp(2.3rem,5vw,5.25rem); }
+@media (min-width: 880px) {
+  .ctx-management, .ctx-dispatch { max-inline-size: min(58rem, 82%); }
+  .ctx-market { max-inline-size: min(58rem, 85%); margin-inline-start:auto; }
+  .ctx-production article:first-child { padding-block-start: 0; }
+  .ctx-relationships article:last-child { padding-block-start: clamp(1rem,3vw,2.75rem); }
+}

@@ -47,19 +47,21 @@ export const primaryNav = [
   { label: "Soluções", href: "/solucoes" },
   { label: "Contextos", href: "/segmentos" },
   { label: "Como trabalhamos", href: "/como-trabalhamos" },
-  { label: "Sobre", href: "/sobre" },
+  { label: "Na prática", href: "/na-pratica" },
+  { label: "A Norte One", href: "/sobre" },
   { label: "Contato", href: "/contato" },
 ] as const;
 
 export const footerNav = {
   empresa: [
-    { label: "Sobre", href: "/sobre" },
+    { label: "A Norte One", href: "/sobre" },
     { label: "Como trabalhamos", href: "/como-trabalhamos" },
     { label: "Contato", href: "/contato" },
   ],
   atuacao: [
     { label: "Soluções", href: "/solucoes" },
     { label: "Contextos", href: "/segmentos" },
+    { label: "Na prática", href: "/na-pratica" },
   ],
   legal: [
     { label: "Política de Privacidade", href: "/politica-de-privacidade" },

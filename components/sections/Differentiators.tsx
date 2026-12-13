@@ -2,19 +2,19 @@ import { Container } from "@/components/ui/Container";
 
 const decisionCriteria = [
   {
-    title: "Investir onde o gargalo importa.",
+    title: "Quando o problema é a rotina",
     description:
-      "Comparamos impacto, esforço e risco para priorizar a melhoria mais relevante para o momento da empresa.",
+      "Se a equipe não sabe onde registrar ou quem decide, o primeiro teste pode ser um padrão de trabalho com um responsável por etapa.",
   },
   {
-    title: "Escolher a resposta adequada.",
+    title: "Quando o problema é a passagem de dados",
     description:
-      "Reorganizar um processo, configurar uma ferramenta, integrar ou construir: a escolha considera o ganho esperado e a manutenção.",
+      "Se o mesmo dado precisa chegar a várias ferramentas, verificamos primeiro importação ou configuração. Integramos quando isso reduz repetição sem retirar conferências necessárias.",
   },
   {
-    title: "Construir para a rotina real.",
+    title: "Quando desenvolver faz sentido",
     description:
-      "Uma solução só funciona quando considera as pessoas, ferramentas e restrições da operação.",
+      "Se as alternativas existentes não atendem às regras ou ao controle necessário, avaliamos escopo, manutenção, adoção e impacto antes de construir.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function Differentiators() {
             id="criterios-heading"
             className="type-section-title max-w-[62rem] text-balance text-grafite lg:col-span-8 lg:col-start-5"
           >
-            Nem todo problema precisa de um novo software. Todo gargalo relevante merece uma resposta.
+            Nem todo gargalo pede um novo software.
           </h2>
         </div>
 
