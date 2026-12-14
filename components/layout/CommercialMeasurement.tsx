@@ -32,6 +32,8 @@ export function CommercialMeasurement() {
       } else if (anchor.getAttribute("href") === "#formulario-heading" && window.location.pathname === "/contato") {
         trackCommercial("contact_cta_click", placement);
       } else if (url.origin === whatsapp.origin && url.pathname === whatsapp.pathname) {
+        // Contact-page links provide their own allowlisted attributes to the local QA channel.
+        if (window.location.pathname === "/contato" && anchor.dataset.contactPlacement) return;
         trackCommercial("whatsapp_click", placement);
       } else if (url.protocol === "mailto:" && url.pathname === siteConfig.contact.email) {
         trackCommercial("email_click", placement);
