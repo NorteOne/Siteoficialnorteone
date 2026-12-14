@@ -55,10 +55,8 @@ function newSubmissionId(): string {
 }
 
 export function ContactForm({
-  suggestedChallenge,
   submitLabel = "Enviar minha solicitação",
 }: {
-  suggestedChallenge?: string;
   submitLabel?: string;
 } = {}) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
@@ -352,9 +350,7 @@ export function ContactForm({
           </div>
 
           <FormField
-            label="O que você gostaria de melhorar na sua empresa?"
-            description="Descreva brevemente o problema, processo ou dificuldade que motivou seu contato."
-            descriptionId={`${ids.challenge}-help`}
+            label="O que você gostaria de resolver, melhorar ou construir na sua empresa?"
             htmlFor={ids.challenge}
             error={errors.challenge}
             errorId={`${ids.challenge}-error`}
@@ -365,27 +361,13 @@ export function ContactForm({
               rows={5}
               maxLength={2000}
               required
-              placeholder="Ex.: Nossa equipe perde muito tempo respondendo clientes pelo WhatsApp. Também temos dificuldades para organizar agendamentos e acompanhar os atendimentos."
+              placeholder="Conte brevemente sobre sua empresa, o desafio que enfrenta ou a ideia que deseja desenvolver."
               aria-invalid={!!errors.challenge}
-              aria-describedby={`${ids.challenge}-help${errors.challenge ? ` ${ids.challenge}-error` : ""}`}
+              aria-describedby={errors.challenge ? `${ids.challenge}-error` : undefined}
               className={`${inputClasses(!!errors.challenge)} min-h-44 resize-y`}
               value={values.challenge}
               onChange={(event) => updateValue("challenge", event.target.value)}
             />
-            {suggestedChallenge && values.challenge.length === 0 ? (
-              <button
-                type="button"
-                data-contact-suggestion
-                disabled={status === "loading"}
-                onClick={() => {
-                  if (values.challenge.length !== 0) return;
-                  updateValue("challenge", suggestedChallenge);
-                  requestAnimationFrame(() => document.getElementById(ids.challenge)?.focus());
-                }}
-              >
-                Usar minha escolha como ponto de partida
-              </button>
-            ) : null}
           </FormField>
 
           <div>

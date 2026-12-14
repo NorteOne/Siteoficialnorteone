@@ -1,85 +1,43 @@
-export const contactChallenges = [
+export const contactIntents = [
   {
-    "id": "owner_dependency",
-    "label": "Minha empresa depende demais de mim.",
-    "competence": "Automação e gestão de processos",
-    "guidance": "Quando cada aprovação passa por você, a equipe espera e sua agenda vira o limite da operação. Podemos avaliar quais decisões podem ganhar regras, responsáveis e avisos automáticos sem tirar o controle das exceções.",
-    "cta": "Quero reduzir essa dependência",
-    "message": "gostaria de conversar sobre como reduzir a dependência de decisões centralizadas em mim."
+    id: "solve_problem",
+    title: "Resolver um problema",
+    situation: "O dia termina, mas os orçamentos sem retorno, a redigitação e as aprovações acumuladas continuam para amanhã.",
+    approach: "Estruturamos processos e desenvolvemos automações, integrações ou soluções específicas para o ponto em que a rotina trava.",
+    cta: "Conversar sobre um desafio",
+    message: "Gostaria de conversar sobre um desafio que estamos enfrentando na empresa e entender como a Norte One poderia nos ajudar.",
   },
   {
-    "id": "rework_productivity",
-    "label": "Quero reduzir desperdícios e retrabalho.",
-    "competence": "Eficiência operacional",
-    "guidance": "Conferir a mesma informação em vários lugares ocupa tempo que a equipe poderia usar para atender ou produzir. Podemos localizar onde o esforço se repete e avaliar se vale simplificar o processo, integrar ferramentas ou automatizar uma etapa.",
-    "cta": "Quero reduzir o retrabalho",
-    "message": "gostaria de avaliar onde podemos reduzir desperdícios e tarefas repetidas na minha empresa."
+    id: "evolve_operation",
+    title: "Evoluir uma operação",
+    situation: "As vendas crescem, mas os sistemas não conversam e a equipe já não consegue acompanhar os indicadores no mesmo ritmo.",
+    approach: "Conectamos plataformas e CRM, organizamos dados para a tomada de decisão e aplicamos automação ou IA onde elas ajudam a operação a acompanhar o crescimento.",
+    cta: "Explorar possibilidades de melhoria",
+    message: "Gostaria de avaliar possibilidades de melhorar os processos, a eficiência e a estrutura tecnológica da minha empresa.",
   },
   {
-    "id": "customer_service",
-    "label": "Quero melhorar meu atendimento e vender mais.",
-    "competence": "Automação comercial e IA aplicada",
-    "guidance": "Uma conversa sem resposta ou um orçamento sem retorno pode virar uma venda perdida. Atendimento integrado ao CRM pode organizar a triagem e os retornos, com transferência para a equipe quando o caso exigir atenção humana.",
-    "cta": "Quero melhorar meu atendimento",
-    "message": "gostaria de conversar sobre como organizar o atendimento e acompanhar melhor as oportunidades de venda."
-  },
-  {
-    "id": "scheduling",
-    "label": "Preciso organizar agendamentos e retornos.",
-    "competence": "Inteligência de atendimento",
-    "guidance": "Cancelamentos e confirmações espalhadas em conversas tornam a agenda difícil de aproveitar. Podemos avaliar como conectar a agenda ao atendimento, lembrar dos horários e encaminhar exceções para quem pode resolver.",
-    "cta": "Quero organizar minha agenda",
-    "message": "gostaria de avaliar como organizar agendamentos, confirmações e retornos na minha empresa."
-  },
-  {
-    "id": "systems_integration",
-    "label": "Quero conectar os sistemas que utilizo.",
-    "competence": "Integração entre plataformas e APIs",
-    "guidance": "Se um pedido precisa ser digitado em várias ferramentas, cada cópia abre espaço para divergências. Avaliamos o que os sistemas permitem integrar, qual é a fonte de cada dado e como identificar falhas de sincronização.",
-    "cta": "Quero conectar meus sistemas",
-    "message": "gostaria de apresentar os sistemas que usamos e entender o que faz sentido integrar."
-  },
-  {
-    "id": "business_intelligence",
-    "label": "Preciso tomar decisões com informações mais precisas.",
-    "competence": "Inteligência de dados e indicadores",
-    "guidance": "Um relatório só ajuda se a equipe confiar nos números. Podemos identificar as fontes, alinhar o significado dos indicadores e organizar os dados para que eles apoiem decisões sobre custos, capacidade e vendas.",
-    "cta": "Quero organizar meus indicadores",
-    "message": "gostaria de conversar sobre como reunir informações confiáveis e melhorar nossos indicadores."
-  },
-  {
-    "id": "customer_relationship",
-    "label": "Quero melhorar o relacionamento com meus clientes.",
-    "competence": "CRM, acompanhamento e retenção",
-    "guidance": "Quando o histórico fica na caixa de mensagens de uma pessoa, o próximo atendimento começa do zero. Um CRM conectado aos canais pode organizar o contexto, distribuir retornos e ajudar a equipe a manter o pós-venda em dia.",
-    "cta": "Quero melhorar meu relacionamento",
-    "message": "gostaria de avaliar como organizar o histórico dos clientes e melhorar nosso acompanhamento pós-venda."
-  },
-  {
-    "id": "custom_software",
-    "label": "Quero desenvolver ou modernizar um sistema.",
-    "competence": "Engenharia de software sob medida",
-    "guidance": "Se o sistema já não acompanha a operação, nem sempre substituí-lo é a melhor saída. Podemos avaliar se vale evoluir o que existe, integrar uma ferramenta ou desenvolver uma plataforma sob medida, com escopo e critérios de entrega claros.",
-    "cta": "Quero apresentar meu projeto",
-    "message": "tenho uma necessidade de desenvolvimento ou modernização de software e gostaria de apresentar meu projeto."
-  },
-  {
-    "id": "initial_assessment",
-    "label": "Ainda não sei exatamente por onde começar.",
-    "competence": "Avaliação estratégica",
-    "guidance": "Você não precisa escolher a tecnologia antes de conversar. Conte um exemplo da rotina e o que ele impede sua equipe de fazer. A partir daí podemos comparar alternativas que caibam na sua operação e no investimento pretendido.",
-    "cta": "Quero apresentar minha necessidade",
-    "message": "gostaria de apresentar a realidade da minha empresa para avaliar por onde faz sentido começar."
+    id: "build_something_new",
+    title: "Construir algo novo",
+    situation: "Você quer tirar uma ideia do papel ou precisa de uma plataforma que as ferramentas disponíveis não conseguem entregar.",
+    approach: "Projetamos e desenvolvemos sistemas sob medida, aplicativos, plataformas web e APIs, da estruturação à implantação conforme o escopo do projeto.",
+    cta: "Conversar sobre meu projeto",
+    message: "Tenho uma ideia ou projeto de tecnologia e gostaria de conversar sobre as possibilidades de desenvolvimento com a Norte One.",
   },
 ] as const;
 
-export const contactGeneralMessage = "gostaria de apresentar uma necessidade da minha empresa à Norte One.";
+export const contactGeneralMessage = "Conheci a Norte One e gostaria de conversar sobre as possibilidades de aplicar tecnologia e estratégia na minha empresa.";
+
+export const firstContactSteps = [
+  { title: "Entendemos seu contexto", body: "Conhecemos a empresa, seus objetivos e a necessidade que trouxe você até aqui." },
+  { title: "Avaliamos possibilidades", body: "Consideramos caminhos que podem envolver processos, sistemas, automação ou desenvolvimento." },
+  { title: "Alinhamos como avançar", body: "Combinamos o próximo passo conforme a necessidade e a complexidade do projeto." },
+] as const;
 
 const instagramSource = "instagram";
 const bioCampaign = "bio";
 const legacyCampaign = "sempre_ativo";
 
-/** Mapping for this route only. No raw parameters leave the browser. */
+/** Read only configured attribution. It is never interpolated into a message or forwarded raw. */
 export function readContactInstagram(search: string) {
   if (search.length > 2048) return;
   const params = new URLSearchParams(search);
@@ -99,22 +57,22 @@ export function readContactInstagram(search: string) {
   }
 }
 
-export function contactWhatsAppMessage(message: string, fromInstagram: boolean) {
-  return fromInstagram ? `Olá, conheci a Norte One pelo Instagram e ${message}` : `Olá, ${message}`;
+export function contactWhatsAppMessage(message: string) {
+  return `Olá! ${message}`;
 }
 
-export type ContactPlacement = "contact-hero" | "contact-challenge" | "contact-closing";
-export type ChallengeId = (typeof contactChallenges)[number]["id"];
+export type ContactPlacement = "contact-hero" | "contact-intent" | "contact-closing";
+export type ContactIntentId = (typeof contactIntents)[number]["id"];
 
-export function contactClickEvent(placement: unknown, challenge: unknown, search: string) {
-  if (placement !== "contact-hero" && placement !== "contact-challenge" && placement !== "contact-closing") return;
-  const selected = contactChallenges.find(({ id }) => id === challenge);
-  if (placement === "contact-challenge" ? !selected : challenge !== undefined) return;
+export function contactClickEvent(placement: unknown, intent: unknown, search: string) {
+  if (placement !== "contact-hero" && placement !== "contact-intent" && placement !== "contact-closing") return;
+  const selected = contactIntents.find(({ id }) => id === intent);
+  if (placement === "contact-intent" ? !selected : intent !== undefined) return;
   return {
     event: "whatsapp_click",
     page: "/contato",
     placement,
-    ...(selected ? { challenge_id: selected.id } : {}),
+    ...(selected ? { intent_id: selected.id } : {}),
     ...readContactInstagram(search),
   } as const;
 }
