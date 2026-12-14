@@ -77,6 +77,7 @@ export function isLocalPreview(host: string) {
 
 // Kept only in this document's JS memory; never put in storage/history/links.
 let initialAttribution: Attribution | undefined;
+let initialContactBio: Readonly<{ source: "instagram"; campaign: "bio" }> | undefined;
 let initialized = false;
 let lastPage: string | undefined;
 
@@ -107,12 +108,22 @@ export function trackCommercial(...args: TrackArgs) {
   const safe = toCommercialEvent(name, path, "", detail);
   if (!safe || (name === "page_view" && safe.page === lastPage)) return;
   if (!initialized) {
-    initialAttribution = readAttribution(window.location.search);
+    const search = window.location.search;
+    initialAttribution = readAttribution(search);
+    if (path === "/contato" && search.length <= 2048) {
+      const params = new URLSearchParams(search);
+      const matches = (key: string, value: string) =>
+        params.getAll(key).length === 1 && params.get(key) === value;
+      if (matches("utm_source", "instagram") && matches("utm_medium", "organic_social") &&
+          matches("utm_campaign", "bio") && !params.has("utm_content")) {
+        initialContactBio = { source: "instagram", campaign: "bio" };
+      }
+    }
     initialized = true;
   }
   if (name === "page_view") lastPage = safe.page;
   // Only a synchronous local QA signal. No buffer, API, SDK, logs, or transport.
   window.dispatchEvent(new CustomEvent(QA_EVENT, {
-    detail: Object.freeze({ ...safe, ...initialAttribution }),
+    detail: Object.freeze({ ...safe, ...initialAttribution, ...(path === "/contato" ? initialContactBio : undefined) }),
   }));
 }

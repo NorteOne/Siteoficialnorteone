@@ -37,18 +37,20 @@ export default function ContatoPage() {
       <section className={styles.hero} aria-labelledby="contato-hero-heading">
         <Container className={styles.heroGrid}>
           <div>
-            <p className={styles.kicker}>Contato · Norte One</p>
-            <h1 id="contato-hero-heading">O que sua empresa poderia alcançar com a <span>tecnologia certa?</span></h1>
-            <p className={styles.heroLead}>Unimos estratégia empresarial, engenharia de software, automação e inteligência artificial para melhorar operações e transformar ideias em produtos digitais.</p>
+            <p className={styles.kicker}>Estratégia &amp; tecnologia empresarial</p>
+            <h1 id="contato-hero-heading">O que sua empresa precisa resolver ou construir?</h1>
           </div>
-          <div className={styles.actions}>
-            <ContactWhatsApp message={contactGeneralMessage} placement="contact-hero" className={styles.whatsapp}>
-              Conversar pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" />
-            </ContactWhatsApp>
-            <a className={styles.jump} href="#formulario-heading" data-measurement="contact-hero">
-              Apresentar meu projeto <ArrowDown size={16} aria-hidden="true" />
-            </a>
-            <p className={styles.actionNote}>Comece com um problema, uma oportunidade ou uma ideia. Nós ajudamos a estruturar o próximo passo.</p>
+          <div className={styles.heroBody}>
+            <p className={styles.heroLead}>Desenvolvemos software, integramos sistemas e aplicamos automação e inteligência artificial para melhorar operações e tirar novos projetos do papel.</p>
+            <div className={styles.actions}>
+              <ContactWhatsApp message={contactGeneralMessage} placement="contact-hero" className={styles.whatsapp}>
+                Conversar pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" />
+              </ContactWhatsApp>
+              <a className={styles.jump} href="#formulario-heading" data-measurement="contact-hero">
+                Apresentar meu projeto <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <p className={styles.actionNote}>Não precisa ter a solução definida.</p>
           </div>
         </Container>
       </section>

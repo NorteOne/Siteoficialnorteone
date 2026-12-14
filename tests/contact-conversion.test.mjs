@@ -2,19 +2,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   contactIntents, contactClickEvent, contactGeneralMessage, contactWhatsAppMessage, readContactInstagram,
-  firstContactSteps,
+  contactIntentExpandEvent,
 } from "../app/contato/contact-content.ts";
 import { getWhatsAppLink, siteConfig } from "../lib/site-config.ts";
 
 const bio = "utm_source=instagram&utm_medium=organic_social&utm_campaign=bio";
 const legacy = "utm_source=instagram&utm_medium=social&utm_campaign=sempre_ativo&utm_content=bio_institucional";
 
-test("three distinct entry points and three next steps, without a diagnostic gate", () => {
+test("three distinct optional entry points, without a diagnostic gate", () => {
   assert.deepEqual(contactIntents.map(({ id }) => id), ["solve_problem", "evolve_operation", "build_something_new"]);
   assert.deepEqual(contactIntents.map(({ title }) => title), ["Resolver um problema", "Evoluir uma operação", "Construir algo novo"]);
   assert.equal(new Set(contactIntents.map(({ cta }) => cta)).size, 3);
   assert.equal(new Set(contactIntents.map(({ message }) => message)).size, 3);
-  assert.equal(firstContactSteps.length, 3);
 });
 
 test("all messages are editable native WhatsApp links to the configured recipient", () => {
@@ -50,4 +49,14 @@ test("only approved attribution values enter events, never raw query or form det
   assert.equal(contactClickEvent("contact-intent", "me@example.invalid", bio), undefined);
   assert.equal(contactClickEvent("contact-hero", "solve_problem", bio), undefined);
   assert.equal(contactClickEvent("contact-challenge", "owner_dependency", bio), undefined);
+});
+
+test("disclosure expansion is a distinct signal accepting only known intentions", () => {
+  for (const { id } of contactIntents) {
+    assert.deepEqual(contactIntentExpandEvent(id, bio + "&email=qa%40example.invalid"), {
+      event: "contact_intent_expand", page: "/contato", intent_id: id,
+      source: "instagram", campaign: "bio",
+    });
+  }
+  assert.equal(contactIntentExpandEvent("qa@example.invalid", bio), undefined);
 });

@@ -358,13 +358,13 @@ export function ContactForm({
             <textarea
               id={ids.challenge}
               name="challenge"
-              rows={5}
+              rows={4}
               maxLength={2000}
               required
               placeholder="Conte brevemente sobre sua empresa, o desafio que enfrenta ou a ideia que deseja desenvolver."
               aria-invalid={!!errors.challenge}
               aria-describedby={errors.challenge ? `${ids.challenge}-error` : undefined}
-              className={`${inputClasses(!!errors.challenge)} min-h-44 resize-y`}
+              className={`${inputClasses(!!errors.challenge)} min-h-28 resize-y`}
               value={values.challenge}
               onChange={(event) => updateValue("challenge", event.target.value)}
             />

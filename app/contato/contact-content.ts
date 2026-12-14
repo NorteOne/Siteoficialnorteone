@@ -2,36 +2,27 @@ export const contactIntents = [
   {
     id: "solve_problem",
     title: "Resolver um problema",
-    situation: "O dia termina, mas os orçamentos sem retorno, a redigitação e as aprovações acumuladas continuam para amanhã.",
-    approach: "Estruturamos processos e desenvolvemos automações, integrações ou soluções específicas para o ponto em que a rotina trava.",
+    approach: "Orçamentos sem retorno ou tarefas repetidas? Ajustamos o processo e automatizamos o que trava a sua rotina.",
     cta: "Conversar sobre um desafio",
-    message: "Gostaria de conversar sobre um desafio que estamos enfrentando na empresa e entender como a Norte One poderia nos ajudar.",
+    message: "Gostaria de conversar sobre um desafio na operação da minha empresa.",
   },
   {
     id: "evolve_operation",
     title: "Evoluir uma operação",
-    situation: "As vendas crescem, mas os sistemas não conversam e a equipe já não consegue acompanhar os indicadores no mesmo ritmo.",
-    approach: "Conectamos plataformas e CRM, organizamos dados para a tomada de decisão e aplicamos automação ou IA onde elas ajudam a operação a acompanhar o crescimento.",
+    approach: "Integramos sistemas e CRM, consolidamos indicadores e automatizamos etapas para a equipe acompanhar o crescimento.",
     cta: "Explorar possibilidades de melhoria",
-    message: "Gostaria de avaliar possibilidades de melhorar os processos, a eficiência e a estrutura tecnológica da minha empresa.",
+    message: "Gostaria de conversar sobre melhorias nos processos e sistemas da minha empresa.",
   },
   {
     id: "build_something_new",
     title: "Construir algo novo",
-    situation: "Você quer tirar uma ideia do papel ou precisa de uma plataforma que as ferramentas disponíveis não conseguem entregar.",
-    approach: "Projetamos e desenvolvemos sistemas sob medida, aplicativos, plataformas web e APIs, da estruturação à implantação conforme o escopo do projeto.",
+    approach: "Desenvolvemos software sob medida, aplicativos e plataformas, da estruturação à implantação conforme o escopo.",
     cta: "Conversar sobre meu projeto",
-    message: "Tenho uma ideia ou projeto de tecnologia e gostaria de conversar sobre as possibilidades de desenvolvimento com a Norte One.",
+    message: "Tenho um projeto de tecnologia e gostaria de conversar sobre como desenvolvê-lo.",
   },
 ] as const;
 
-export const contactGeneralMessage = "Conheci a Norte One e gostaria de conversar sobre as possibilidades de aplicar tecnologia e estratégia na minha empresa.";
-
-export const firstContactSteps = [
-  { title: "Entendemos seu contexto", body: "Conhecemos a empresa, seus objetivos e a necessidade que trouxe você até aqui." },
-  { title: "Avaliamos possibilidades", body: "Consideramos caminhos que podem envolver processos, sistemas, automação ou desenvolvimento." },
-  { title: "Alinhamos como avançar", body: "Combinamos o próximo passo conforme a necessidade e a complexidade do projeto." },
-] as const;
+export const contactGeneralMessage = "Conheci a Norte One e gostaria de conversar sobre uma oportunidade para minha empresa.";
 
 const instagramSource = "instagram";
 const bioCampaign = "bio";
@@ -73,6 +64,17 @@ export function contactClickEvent(placement: unknown, intent: unknown, search: s
     page: "/contato",
     placement,
     ...(selected ? { intent_id: selected.id } : {}),
+    ...readContactInstagram(search),
+  } as const;
+}
+
+export function contactIntentExpandEvent(intent: unknown, search: string) {
+  const selected = contactIntents.find(({ id }) => id === intent);
+  if (!selected) return;
+  return {
+    event: "contact_intent_expand",
+    page: "/contato",
+    intent_id: selected.id,
     ...readContactInstagram(search),
   } as const;
 }
