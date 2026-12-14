@@ -127,3 +127,41 @@ export function trackCommercial(...args: TrackArgs) {
     detail: Object.freeze({ ...safe, ...initialAttribution, ...(path === "/contato" ? initialContactBio : undefined) }),
   }));
 }
+
+const routeRoot = "/solucoes";
+const detail = {
+  software: "/solucoes/solucoes-sob-medida",
+  automation: "/solucoes/automacao-de-processos",
+  integration: "/solucoes/integracoes",
+} as const;
+const fronts = ["software", "ia", "automation", "commercial", "integration", "data", "strategy"] as const;
+const scenarios = ["propostas", "aprovacoes", "atendimento", "pedidos"] as const;
+
+export function toSolutionEvent(path: string, kind: unknown, subject: unknown, placement?: unknown) {
+  if (path !== routeRoot && !Object.values(detail).some(value => value === path)) return;
+  const front = fronts.find(item => item === subject);
+  if (kind === "contact") {
+    const allowed = front ?? (subject === "general" ? "general" : undefined);
+    if (!allowed || (placement !== "hero" && placement !== "main")) return;
+    return { event: "whatsapp_click", page: path, placement, solution_id: allowed } as const;
+  }
+  if (path !== routeRoot) return;
+  if (kind === "front" && front) return { event: "solution_front_expand", page: path, solution_id: front } as const;
+  if (kind === "scenario") {
+    const scenario = scenarios.find(item => item === subject);
+    if (scenario) return { event: "solution_scenario_expand", page: path, scenario_id: scenario } as const;
+  }
+  if (kind === "link" && (subject === "calculator" || subject === "software" || subject === "automation" || subject === "integration")) {
+    return { event: "solution_resource_click", page: path, resource_id: subject } as const;
+  }
+}
+
+/** Scoped to existing loopback QA only; no storage, SDK or transport. */
+export function trackSolution(kind: unknown, subject: unknown, placement?: unknown) {
+  if (typeof window === "undefined" || !isLocalPreview(window.location.hostname)) return;
+  const detail = toSolutionEvent(window.location.pathname, kind, subject, placement);
+  if (!detail) return;
+  window.dispatchEvent(new CustomEvent(QA_EVENT, {
+    detail: Object.freeze({ ...detail, ...(initialAttribution ?? readAttribution(window.location.search)) }),
+  }));
+}
