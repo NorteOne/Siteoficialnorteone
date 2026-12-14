@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 
-const pageTitle = "Software sob medida, automação e integrações";
+const pageTitle = "Engenharia de software, automação e IA aplicada";
 const pageDescription =
-  "Reduza retrabalho, conecte sistemas e organize o atendimento com a Norte One. Software sob medida, automação de processos e IA aplicada a gargalos reais.";
+  "A Norte One desenvolve sistemas sob medida, automatiza processos e conecta plataformas. Conheça seis competências aplicadas a problemas de operação e gestão.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -65,48 +65,57 @@ const operationalNeeds = [
 const responsePaths = [
   {
     number: "01",
-    title: "Organização de processos",
+    title: "Modernização tecnológica",
     description:
-      "Redesenhamos a rotina com responsáveis e critérios explícitos. Quando o recurso já existe na ferramenta, avaliamos configurá-lo em vez de acrescentar outro sistema.",
-    condition: "Quando a dificuldade está na rotina ou em recursos existentes que ainda não foram aproveitados.",
-    href: null,
-    linkLabel: null,
+      "Revisamos a rotina e o sistema em uso para decidir o que configurar, integrar ou modernizar. Assim, a empresa pode evoluir sem perder o que já funciona.",
+    condition: "Quando a equipe contorna limitações com planilhas ou deixa de aproveitar recursos que já possui.",
+    href: "/contato",
+    linkLabel: "Conversar sobre modernização",
   },
   {
     number: "02",
     title: "Integração de sistemas",
     description:
-      "Conectamos sistemas que cumprem papéis diferentes sem substituir suas funções principais. Cada informação tem uma origem definida.",
+      "Integramos sistemas de gestão, CRM e canais de atendimento por APIs ou outros meios disponíveis. Definimos a origem de cada dado para reduzir cópias e divergências.",
     condition: "Para ferramentas que funcionam separadas, mas exigem pontes manuais.",
     href: "/solucoes/integracoes",
     linkLabel: "Explorar integração de sistemas",
   },
   {
     number: "03",
-    title: "Automação de processos",
+    title: "Automação inteligente",
     description:
-      "Executamos etapas recorrentes conforme regras claras. A equipe avalia os casos fora de padrão e pode corrigir ou interromper o fluxo.",
+      "Implementamos fluxos de triagem, confirmações e acompanhamento de propostas. A equipe continua responsável pelas exceções e pode corrigir ou interromper o fluxo.",
     condition: "Para rotinas frequentes em que trabalho manual limita a capacidade.",
     href: "/solucoes/automacao-de-processos",
     linkLabel: "Conhecer automação de processos",
   },
   {
     number: "04",
-    title: "Software sob medida",
+    title: "Engenharia de software",
     description:
-      "Construímos para regras próprias quando as alternativas existentes não atendem. Definimos o primeiro escopo e o que a empresa terá de manter.",
+      "Desenvolvemos sistemas e plataformas digitais quando as ferramentas existentes não atendem às regras da empresa. Definimos o primeiro fluxo, os critérios de entrega e o que será mantido.",
     condition: "Para processos centrais com necessidades próprias e recorrentes.",
     href: "/solucoes/solucoes-sob-medida",
     linkLabel: "Conhecer sistemas sob medida",
   },
   {
     number: "05",
-    title: "Atendimento inteligente",
+    title: "Inteligência artificial aplicada",
     description:
-      "Conectamos WhatsApp, histórico e agendamento quando o fluxo pede. A IA pode ajudar a organizar solicitações, sem substituir a equipe nos casos que exigem avaliação humana.",
-    condition: "Quando o cliente precisa repetir o contexto a cada troca de atendente.",
+      "Aplicamos IA para classificar solicitações, resumir históricos e apoiar o atendimento. Agentes de IA são avaliados quando há dados adequados, limites claros e supervisão humana.",
+    condition: "Quando o volume de mensagens dificulta a triagem e a equipe perde tempo recuperando o contexto.",
     href: "/contato",
-    linkLabel: "Converse sobre seu atendimento",
+    linkLabel: "Conversar sobre IA no atendimento",
+  },
+  {
+    number: "06",
+    title: "Inteligência de dados",
+    description:
+      "Organizamos dados de pedidos, atendimento e operação para que a gestão acompanhe indicadores consistentes e enxergue onde agir primeiro.",
+    condition: "Quando relatórios divergem ou é preciso reunir informações de várias áreas antes de decidir.",
+    href: "/contato",
+    linkLabel: "Conversar sobre indicadores",
   },
 ];
 
@@ -147,8 +156,8 @@ export default function SolucoesPage() {
         edition="portfolio"
         id="solucoes-hero-heading"
         eyebrow="Estratégia, processos e tecnologia"
-        title="Escolha a intervenção que o problema exige."
-        description="Configurar o que a empresa já usa pode exigir menos investimento do que construir do zero. Compare cada opção pelo que resolve, pelo esforço de adoção e pelo que terá de ser mantido."
+        title="Estratégia empresarial aplicada à tecnologia."
+        description="Desenvolvemos software, automatizamos rotinas e conectamos sistemas. Antes de construir, avaliamos se configurar ou integrar o que sua empresa já usa resolve melhor."
         decisionTitle="O que justifica a mudança"
         decisions={[
           ["Adequação", "A alternativa cobre a necessidade e as exceções importantes?"],
@@ -221,11 +230,11 @@ export default function SolucoesPage() {
                 id="respostas-heading"
                 className="type-section-title scroll-mt-28 mt-6 max-w-[58rem] text-balance"
               >
-                Cinco caminhos, de reorganizar a rotina a criar um sistema.
+                Seis competências para problemas que sua empresa reconhece.
               </h2>
             </div>
             <p className="type-lead max-w-[29rem] self-end text-azul-nevoa/80 lg:col-span-4">
-              Os caminhos podem ser combinados quando isso simplifica o trabalho, não para acrescentar ferramentas sem necessidade.
+              Da rotina de atendimento à informação de gestão, combinamos as competências necessárias sem acrescentar ferramentas sem motivo.
             </p>
           </div>
 
@@ -306,7 +315,7 @@ export default function SolucoesPage() {
             id="solucoes-cta-heading"
             className="type-section-title mt-8 max-w-[68rem] text-balance text-grafite"
           >
-            Tem mais de um caminho à vista?
+            O que sua operação precisa resolver primeiro?
           </h2>
 
           <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">

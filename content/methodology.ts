@@ -19,28 +19,28 @@ export const methodology = [
     step: "03",
     title: "Priorizar",
     description:
-      "Comparar frequência e impacto com esforço e risco. Definir um indicador e registrar o ponto de partida da medição.",
-    deliverable: "Prioridades justificadas e referência inicial do indicador.",
+      "Comparar frequência, impacto e risco. Avaliar a viabilidade técnica e econômica e definir como medir o ponto de partida.",
+    deliverable: "Prioridades justificadas, referência de medição e restrições.",
   },
   {
     step: "04",
     title: "Propor",
     description:
-      "Comparar as alternativas e mostrar o que cada uma resolve, o que fica fora e quais responsabilidades a mudança exige.",
-    deliverable: "Recomendação com alternativas, escopo e critérios de aceite.",
+      "Comparar ajustes, integrações, automação e software sob medida. Quando houver desenvolvimento, planejar a arquitetura e as dependências.",
+    deliverable: "Alternativas, escopo, responsabilidades e critérios de aceite.",
   },
   {
     step: "05",
     title: "Implementar",
     description:
-      "Implantar por etapas, combinar a janela de mudança quando necessária e validar com a equipe o fluxo habitual e as exceções previstas.",
-    deliverable: "Melhoria implantada, registro de aceite e orientação de uso.",
+      "Desenvolver, configurar ou integrar conforme o projeto. Validar o fluxo principal e as exceções previstas antes de colocar a mudança em operação.",
+    deliverable: "Solução implantada e aceite nos critérios combinados.",
   },
   {
     step: "06",
     title: "Acompanhar",
     description:
-      "Acompanhar o uso e comparar períodos equivalentes. Se a mudança não produzir o efeito esperado, registrar desvios e ajustes.",
-    deliverable: "Comparativo com a linha de base e ajustes documentados.",
+      "Quando contratado, acompanhar a adoção, comparar o indicador com a referência inicial e avaliar quais ajustes valem uma nova etapa.",
+    deliverable: "Comparação com a linha de base e prioridades para evolução.",
   },
 ] satisfies (MethodologyStep & { deliverable: string })[];

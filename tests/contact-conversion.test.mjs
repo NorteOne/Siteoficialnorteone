@@ -48,3 +48,17 @@ test("event details have a closed vocabulary and distinguish direct and closing 
   assert.equal(contactClickEvent("contact-hero", "owner_dependency", bio), undefined);
   assert.equal(contactClickEvent("fake-placement", undefined, bio), undefined);
 });
+
+test("progressive selector preserves the nine historical IDs and provides actionable guidance", () => {
+  assert.deepEqual(contactChallenges.map(({ id }) => id), [
+    "owner_dependency", "rework_productivity", "customer_service", "scheduling",
+    "systems_integration", "business_intelligence", "customer_relationship",
+    "custom_software", "initial_assessment",
+  ]);
+  for (const { label, competence, guidance, cta, message } of contactChallenges) {
+    assert.ok(label.length <= 90);
+    assert.ok(competence && guidance.length > 65 && guidance.length < 300);
+    assert.match(cta, /^Quero /);
+    assert.ok(message.length < 160);
+  }
+});

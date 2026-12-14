@@ -11,9 +11,9 @@ import style from "./method.module.css";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
-const pageTitle = "Como trabalhamos: método para melhorar a operação";
+const pageTitle = "Como trabalhamos: da decisão à entrega tecnológica";
 const pageDescription =
-  "Do diagnóstico à implementação, conheça o método da Norte One para priorizar gargalos e decidir entre melhorar processos, integrar ou desenvolver.";
+  "Conheça o método da Norte One para avaliar viabilidade, definir escopo e executar automação, integrações ou desenvolvimento de software.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 
 const phases = [
   { name: "Diagnosticar", summary: "Observamos a rotina com a equipe e registramos o que acontece antes, durante e depois do problema.", tone: style.paper },
-  { name: "Decidir", summary: "Comparamos o efeito esperado, o esforço de implantação e o que a equipe terá de manter depois.", tone: style.stone },
-  { name: "Executar e verificar", summary: "Implantamos por etapas, validamos o aceite com quem usa e medimos o mesmo indicador antes e depois.", tone: style.navy },
+  { name: "Decidir", summary: "Comparamos impacto, viabilidade técnica, custo e o que a equipe terá de manter depois.", tone: style.stone },
+  { name: "Executar e verificar", summary: "Desenvolvemos e integramos conforme o escopo, validamos com quem usa e planejamos a passagem para a operação.", tone: style.navy },
 ];
 
 const decisionCriteria = [
@@ -52,7 +52,7 @@ const decisionCriteria = [
   },
   {
     title: "O aceite é verificável",
-    description: "Quem usa a rotina confirma o cenário de trabalho, incluindo uma exceção representativa. A equipe sabe o que verificar antes de assumir a mudança.",
+    description: "Antes da implantação, alinhamos o que comprova a entrega e como a equipe deve lidar com as exceções previstas no escopo.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function ComoTrabalhamosPage() {
           <div>
             <p className={style.eyebrow}>Método Norte One</p>
             <h1 id="metodo-abertura">Clareza para investir. Método para executar.</h1>
-            <p className={style.intro}>Investigamos o trabalho como ele acontece. Você recebe evidências para escolher onde investir, critérios para aprovar a entrega e uma referência para verificar o efeito na rotina.</p>
+            <p className={style.intro}>Observamos a rotina e avaliamos o que vale investir. Se a decisão for desenvolver, integrar ou automatizar, definimos o escopo e os critérios de implantação antes de executar.</p>
             <Link href="#metodologia-heading" className={style.link}>Ver as seis etapas <ArrowDown size={16} aria-hidden="true" /></Link>
           </div>
           <figure className={style.heroPhoto}>
@@ -81,8 +81,8 @@ export default function ComoTrabalhamosPage() {
         <Container className={style.journeyHeader}>
           <p className={style.eyebrow}>Em seis etapas</p>
           <div>
-            <h2 id="metodologia-heading">O que sua empresa recebe em cada etapa.</h2>
-            <p className={style.intro}>Veja que decisão cada entrega sustenta e o que fica documentado para a próxima etapa.</p>
+            <h2 id="metodologia-heading">O que cada etapa ajuda a decidir.</h2>
+            <p className={style.intro}>As etapas orientam da análise à implantação. As entregas e o acompanhamento são definidos no escopo contratado.</p>
             <OperationalFigure kind="method" />
           </div>
         </Container>
@@ -95,7 +95,7 @@ export default function ComoTrabalhamosPage() {
                 <p className={style.intro}>{summary}</p>
                 {index === 1 ? (
                   <dl className={style.decisionTrace} aria-label="Critérios do método">
-                    <div><dt>Comparar</dt><dd>Impacto e esforço</dd></div>
+                    <div><dt>Comparar</dt><dd>Impacto, custo e viabilidade</dd></div>
                     <div><dt>Decidir</dt><dd>O que fazer, o que adiar e por quê</dd></div>
                   </dl>
                 ) : null}
@@ -107,7 +107,7 @@ export default function ComoTrabalhamosPage() {
                     <div>
                       <h4>{step.title}</h4>
                       <p className={style.stepDescription}>{step.description}</p>
-                      <p className={style.deliverable}><strong>Entrega</strong>{step.deliverable}</p>
+                      <p className={style.deliverable}><strong>Entrega possível</strong>{step.deliverable}</p>
                     </div>
                   </li>
                 ))}
@@ -136,7 +136,7 @@ export default function ComoTrabalhamosPage() {
           <p className={style.eyebrow}>Próximo passo</p>
           <h2 id="metodo-contato">Comece por uma decisão que você precisa tomar.</h2>
           <div className={style.actions}>
-            <Button href="/contato" size="lg" variant="primary">Conversar sobre o diagnóstico</Button>
+            <Button href="/contato" size="lg" variant="primary">Conversar sobre o que precisamos resolver</Button>
             <Link href="/na-pratica" className={style.link}>Estime o custo do retrabalho <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </Container>

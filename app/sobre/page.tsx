@@ -11,7 +11,7 @@ import styles from "./sobre.module.css";
 
 const pageTitle = "A Norte One | Tecnologia empresarial em Sinop, MT";
 const pageDescription =
-  "Conheça a Norte One, empresa de tecnologia empresarial de Sinop, Mato Grosso, que reúne estratégia, processos e tecnologia para responder a desafios de diferentes setores.";
+  "A Norte One é uma empresa de tecnologia empresarial de Sinop (MT) que conecta visão de negócio, engenharia de software e inteligência artificial aplicada.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -40,7 +40,7 @@ const companyPrinciples = [
   },
   {
     title: "A tecnologia acompanha o contexto",
-    description: "Ferramentas existentes, integrações e soluções próprias são caminhos possíveis, não pontos de partida.",
+    description: "Melhorar uma ferramenta, integrar plataformas ou desenvolver software são escolhas do projeto. A IA entra quando tem uma função definida e supervisão adequada.",
   },
   {
     title: "O escopo torna a decisão explícita",
@@ -66,7 +66,7 @@ export default function SobrePage() {
             <h1 id="sobre-hero-heading">O negócio orienta <span>a tecnologia.</span></h1>
             <p>
               A Norte One é uma empresa de tecnologia empresarial com sede em Sinop, Mato Grosso.
-              Reunimos estratégia, processos e engenharia de software para responder a desafios de negócios de diferentes setores.
+              Reunimos visão de negócio, engenharia de software e inteligência artificial aplicada para melhorar operações de diferentes setores.
             </p>
           </div>
 
@@ -97,8 +97,7 @@ export default function SobrePage() {
               na saúde, na logística, no campo ou na indústria. Nenhum setor é tratado como se tivesse a mesma operação.
             </p>
             <p>
-              Nossa atuação vai da análise da situação à implementação de mudanças em processos e sistemas,
-              conforme o problema e o escopo de cada projeto.
+              Avaliamos a situação, comparamos alternativas e executamos o que o projeto exige: automação de processos, integração entre sistemas ou desenvolvimento de uma solução própria.
             </p>
           </div>
         </Container>
@@ -130,8 +129,9 @@ export default function SobrePage() {
           <div className={styles.text}>
             <p>
               Nossa sede está em uma região onde comércio, serviços, agronegócio e logística convivem.
-              Essa diversidade é um ponto de partida para entender operações, não um limite de atuação.
+              Essa diversidade ajuda a entender operações diferentes, sem limitar nossa atuação.
             </p>
+            <p><strong>Estratégia aplicada. Tecnologia com direção.</strong></p>
             <div className={styles.actions}>
               <Link href="/como-trabalhamos" className={styles.approach}>
                 Conhecer a abordagem <ArrowUpRight aria-hidden="true" size={16} />

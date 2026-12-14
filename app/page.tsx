@@ -5,9 +5,9 @@ import { CinematicNarrative } from "@/components/sections/CinematicNarrative";
 import "./cinematic-hero.css";
 import "./cinematic-narrative.css";
 
-const homeTitle = "Norte One | Consultoria tecnológica e eficiência operacional";
+const homeTitle = "Norte One | Software, automação e estratégia empresarial";
 const homeDescription =
-  "Em Sinop (MT), a Norte One diagnostica gargalos e melhora operações com processos, automação, integração ou software sob medida, conforme a necessidade.";
+  "De Sinop (MT), a Norte One desenvolve software sob medida, integra sistemas e aplica automação e IA a desafios de operação e crescimento.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },

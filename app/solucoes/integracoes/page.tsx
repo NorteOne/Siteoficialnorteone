@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 
-const pageTitle = "Integração de sistemas para conectar sua operação";
+const pageTitle = "Integração de sistemas, plataformas e APIs";
 const pageDescription =
-  "Reduza cópias manuais e inconsistências com integração de sistemas. A Norte One conecta dados e ações por APIs e fluxos definidos, com controle e monitoramento.";
+  "Conecte ERP, CRM, atendimento e outras plataformas. A Norte One avalia compatibilidade, sincroniza informações e planeja como tratar falhas e divergências.";
 const pagePath = "/solucoes/integracoes";
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ const beforeIntegrating = [
   {
     verb: "Conectar",
     question: "As partes funcionam e só falta continuidade?",
-    explanation: "A integração ganha sentido quando preserva o que já atende bem.",
+    explanation: "A integração preserva o que já funciona, desde que os sistemas ofereçam recursos e permissões compatíveis.",
   },
 ];
 
@@ -91,12 +91,12 @@ export default function IntegracoesPage() {
         id="integracoes-heading"
         eyebrow="Integração de sistemas"
         breadcrumb="Integrações"
-        title="Quando os sistemas não concordam, a decisão atrasa."
-        description="Um registro desatualizado pode atrasar uma cobrança, liberar um serviço na hora errada ou distorcer o saldo a receber. Integramos quando o problema está na passagem, não nas ferramentas em si."
+        title="Conecte os sistemas que sua operação já usa."
+        description="Quando o comercial, o estoque e o financeiro trabalham com versões diferentes do mesmo dado, a decisão atrasa. Integramos plataformas para sincronizar o que cada área precisa saber."
         decisionTitle="O que precisa estar definido"
         decisions={[
           ["Fonte oficial", "Definir qual sistema registra o fato que vale."],
-          ["Passagem", "Enviar só o necessário, na frequência que o trabalho exige."],
+          ["Passagem", "Sincronizar apenas os dados necessários, na frequência que o trabalho exige."],
           ["Falha", "Avisar quem pode confirmar e corrigir uma ausência ou divergência."],
         ]}
       />
@@ -182,9 +182,9 @@ export default function IntegracoesPage() {
           </div>
 
           <div className="mt-16 grid lg:grid-cols-12 lg:gap-x-8">
-            <h2 className="type-item-title lg:col-span-4">A tecnologia vem depois do acordo operacional.</h2>
+            <h2 className="type-item-title lg:col-span-4">O acesso aos sistemas define o que pode ser conectado.</h2>
             <p className="mt-5 max-w-[45rem] text-base leading-7 text-azul-nevoa/80 lg:col-span-7 lg:col-start-6 lg:mt-0">
-              Só depois de definir origem, destino, frequência, responsabilidade, exceções e falhas é possível decidir se a conexão será feita por API, evento, importação ou outro mecanismo. O termo técnico descreve o meio, não a necessidade.
+              APIs permitem que sistemas troquem informações sem redigitação. Verificamos quais dados e ações cada fornecedor disponibiliza, com quais permissões e limites. Se a API não atender ao fluxo, comparamos alternativas, como importações, antes de recomendar a integração.
             </p>
           </div>
         </Container>
@@ -215,7 +215,7 @@ export default function IntegracoesPage() {
               <h2 className="type-item-title mt-5 text-grafite">O pagamento foi estornado. A previsão ainda conta com ele.</h2>
               <div className="mt-5 text-base leading-7 text-grafite/80">
               <p>Em uma empresa que vende serviços recorrentes, o meio de pagamento registra um estorno, mas o financeiro só descobre no fechamento. O saldo a receber permanece maior do que deveria.</p>
-              <p className="mt-5">A conexão pode vincular o estorno à cobrança original e sinalizar divergências sem correspondência. O teste é conciliar ambos os registros sem lançamentos duplicados. Se os dados já estão no mesmo lugar e o problema é apenas uma etapa repetitiva, veja <Link href="/solucoes/automacao-de-processos" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando automatizar o processo</Link>.</p>
+              <p className="mt-5">A conexão pode vincular o estorno à cobrança original, indicar a origem de cada registro e encaminhar divergências para revisão. O teste é conciliar os registros sem duplicar lançamentos. Se o problema é apenas uma etapa repetitiva, veja <Link href="/solucoes/automacao-de-processos" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando automatizar o processo</Link>.</p>
               </div>
             </div>
             <div className="min-w-0 lg:col-span-6 lg:col-start-1 lg:row-start-1"><InterventionDiagram tone="reconcile" compact /></div>
@@ -232,7 +232,7 @@ export default function IntegracoesPage() {
           <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
             <p className="type-lead max-w-[40rem] text-grafite/70 lg:col-span-6">Indique onde o dado nasce, onde diverge e quem precisa confiar nele. Isso ajuda a decidir se vale integrar, trocar uma ferramenta ou ajustar a rotina.</p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_integrations_click">Avaliar uma conexão entre sistemas</Button>
+              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_integrations_click">Conversar sobre integração</Button>
             </div>
           </div>
         </Container>

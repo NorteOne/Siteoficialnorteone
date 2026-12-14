@@ -11,14 +11,14 @@ const frictions = [
 ];
 
 const interventions = [
-  { title: "Automação de processos", href: "/solucoes/automacao-de-processos", detail: "Liberar a equipe de tarefas previsíveis sem abrir mão do atendimento humano." },
-  { title: "Integração de sistemas", href: "/solucoes/integracoes", detail: "Dar continuidade ao trabalho entre sistemas que já cumprem bem sua função." },
-  { title: "Software sob medida", href: "/solucoes/solucoes-sob-medida", detail: "Tratar uma necessidade central que as alternativas disponíveis não atendem." },
+  { title: "Automação de processos", href: "/solucoes/automacao-de-processos", detail: "Automatizar tarefas previsíveis e usar IA para apoiar triagens, com pessoas decidindo as exceções." },
+  { title: "Integração de sistemas", href: "/solucoes/integracoes", detail: "Conectar sistemas que já funcionam bem para que pedidos, cadastros e informações circulem sem redigitação." },
+  { title: "Software sob medida", href: "/solucoes/solucoes-sob-medida", detail: "Projetar e desenvolver sistemas quando as ferramentas disponíveis não atendem uma necessidade central." },
 ];
 
 const stages = [
   ["Investigar", "Acompanhar o trabalho onde a dificuldade aparece."],
-  ["Escolher e aplicar", "Comparar alternativas e implantar a mais adequada."],
+  ["Projetar e executar", "Comparar alternativas e planejar o que integrar, automatizar ou desenvolver."],
   ["Verificar", "Observar se o resultado mudou na rotina."],
 ];
 
@@ -52,7 +52,7 @@ export function CinematicNarrative() {
           </div>
           <div>
             <h2 id="gold-decisions-heading" className="cine-display">Sua estrutura pode entregar mais.</h2>
-            <p className="cine-lead">Às vezes, basta ajustar o processo ou configurar melhor o que já existe. A tecnologia entra quando resolve uma limitação que a mudança de rotina não resolve sozinha.</p>
+            <p className="cine-lead">Às vezes, basta ajustar o processo ou configurar melhor o que já existe. Quando isso não resolve, integramos, automatizamos ou desenvolvemos o que falta.</p>
             <ul role="list" className="cine-solution-list">
               {interventions.map(({ title, href, detail }) => (
                 <li key={href}>

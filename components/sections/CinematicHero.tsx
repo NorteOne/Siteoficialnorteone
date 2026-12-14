@@ -7,7 +7,6 @@ import type { CSSProperties } from "react";
 import { CINEMATIC_FADE_MS, useCinematicReel } from "./useCinematicReel";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { siteConfig } from "@/lib/site-config";
 
 const scenes = [
   { file: "gestao", label: "Gestão e estratégia", copy: "Localizar o gargalo antes de decidir onde investir.", desktop: "60% 54%", mobile: "65% 53%" },
@@ -61,13 +60,13 @@ export function CinematicHero() {
         <div className="film-hero-copy">
           <p className="film-eyebrow">Estratégia &amp; tecnologia · Sinop, MT</p>
           <h1 id="gold-home-heading">Decisões mais inteligentes.{" "}<span>Operações mais fortes.</span></h1>
-          <p className="film-lead">Identificamos onde sua empresa perde receita, margem e controle. Do diagnóstico à execução, melhoramos processos e usamos tecnologia quando ela faz sentido.</p>
+          <p className="film-lead">Desenvolvemos sistemas sob medida, integramos plataformas e aplicamos automação e IA para resolver gargalos da sua operação.</p>
           <div className="film-actions">
             <Button href="/contato" variant="accent" size="lg" data-event="cta_hero_click">
-              {siteConfig.primaryCta}
+              Conversar sobre minha empresa
             </Button>
-            <Link href="/como-trabalhamos" className="film-method">
-              Conhecer o método <ArrowDownRight aria-hidden="true" size={16} />
+            <Link href="/solucoes" className="film-method">
+              Conhecer nossas soluções <ArrowDownRight aria-hidden="true" size={16} />
             </Link>
           </div>
         </div>

@@ -70,7 +70,7 @@ export function ContextosCinematicHero() {
       <Container className="ctx-film-copy">
         <p className="ctx-label">Contextos de negócio</p>
         <h1 id="segmentos-hero-heading">A realidade da sua empresa <span>é o ponto de partida.</span></h1>
-        <p className="ctx-lead">O que atrasa um atendimento não é o mesmo que trava uma expedição. Veja como operações diferentes pedem decisões diferentes sobre processos e tecnologia.</p>
+        <p className="ctx-lead">O que atrasa um atendimento não é o mesmo que trava uma expedição. Veja onde software, automação, integrações ou dados podem ajudar em operações diferentes.</p>
         <a href="#variacoes-heading" className="ctx-link">
           Ver contextos de aplicação <ArrowDown aria-hidden="true" size={17} />
         </a>

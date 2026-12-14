@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 
-const pageTitle = "Desenvolvimento de software e sistemas sob medida";
+const pageTitle = "Engenharia de software e sistemas sob medida";
 const pageDescription =
-  "Desenvolvimento de software para processos que ferramentas genéricas não atendem bem. A Norte One conecta análise de negócio, implementação e acompanhamento.";
+  "Desenvolvemos sistemas web e plataformas sob medida. A Norte One avalia alternativas e define arquitetura, escopo e critérios de entrega com foco na operação.";
 const pagePath = "/solucoes/solucoes-sob-medida";
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ const alternatives = [
   {
     title: "Decisões que a equipe pode explicar",
     description:
-      "Histórico e permissões deixam claro quem decidiu, com base em quais dados e qual regra estava em vigor.",
+      "Histórico e permissões ajudam a verificar quem decidiu, quais dados consultou e que regra foi aplicada. Esses controles entram no planejamento.",
   },
   {
     title: "Menos cálculo fora do fluxo",
@@ -56,10 +56,10 @@ const alternatives = [
 ];
 
 const investmentCriteria = [
-  "Definir qual gargalo o software deve resolver e como avaliar a melhoria.",
+  "Mapear a rotina, os usuários e a regra que o software precisa aplicar. Delimitar o que fica fora do primeiro escopo.",
   "Comparar o custo total de ajustar, integrar ou construir: licenças, migração, treinamento e manutenção.",
-  "Priorizar o fluxo central para começar com um escopo que a equipe consiga usar e validar.",
-  "Estabelecer responsáveis por decisões, adoção e manutenção desde o início.",
+  "Projetar a arquitetura a partir dos dados, integrações, permissões e volume previsto. Validar primeiro o fluxo que a equipe vai usar.",
+  "Combinar os critérios de aceite com quem usa o sistema: por exemplo, bloquear um prazo inviável sem impedir orçamentos válidos.",
 ];
 
 const reasonsToConsider = [
@@ -91,7 +91,7 @@ const ownershipCosts = [
   },
   {
     title: "Manutenção e evolução",
-    description: "Prever correções, hospedagem, atualizações e um ritmo sustentável de melhorias.",
+    description: "Definir em proposta e contrato quem cuida de suporte, correções, hospedagem e evolução após a entrega.",
   },
 ];
 
@@ -111,8 +111,8 @@ export default function SolucoesSobMedidaPage() {
         id="software-heading"
         eyebrow="Software sob medida"
         breadcrumb="Software próprio"
-        title="Software próprio só quando a operação pede."
-        description="Considere desenvolver quando ferramentas disponíveis deixam de fora uma regra decisiva e recorrente. Compare o benefício de resolver essa lacuna com o custo de operar, manter e evoluir um sistema próprio."
+        title="Software sob medida para processos que não cabem no padrão."
+        description="Desenvolvemos sistemas web e plataformas digitais para regras que as ferramentas atuais não atendem. Antes de construir, comparamos adaptar, integrar e desenvolver."
         decisionTitle="Antes de desenvolver"
         decisions={[
           ["O que falta", "Identificar a regra ou atividade que as ferramentas atuais não atendem."],
@@ -158,7 +158,7 @@ export default function SolucoesSobMedidaPage() {
                 Teste primeiro a regra que justifica o projeto.
               </h2>
               <p className="mt-7 max-w-[35rem] text-base leading-7 text-azul-nevoa/80 sm:text-lg sm:leading-8">
-                O primeiro escopo precisa ser pequeno o bastante para validar uma rotina real e importante o bastante para orientar a decisão de continuar.
+                O primeiro escopo deve testar uma rotina importante. A arquitetura precisa comportar o volume esperado sem acrescentar complexidade que a empresa ainda não precisa.
               </p>
             </div>
 
@@ -206,7 +206,7 @@ export default function SolucoesSobMedidaPage() {
                 O custo do software não termina na entrega.
               </h2>
               <p className="mt-7 max-w-[35rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8">
-                Além do desenvolvimento, orce implantação, migração, suporte e atualizações. Combine quem pode manter o código e como os dados poderão ser exportados se houver troca de fornecedor.
+                Além do desenvolvimento, avalie implantação, migração, suporte e atualizações. Combine como manter o código e exportar os dados. Atendimento, prazos e responsabilidades após a entrega dependem do escopo contratado.
               </p>
             </div>
 
@@ -250,7 +250,7 @@ export default function SolucoesSobMedidaPage() {
           <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
             <p className="max-w-[40rem] text-base leading-7 text-grafite/70 sm:text-lg sm:leading-8 lg:col-span-6">Descreva a regra e o que acontece quando ela falha. Com isso, dá para comparar uma adaptação, uma integração e um sistema próprio.</p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_custom_software_click">Avaliar a necessidade de software próprio</Button>
+              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_custom_software_click">Apresentar meu projeto</Button>
             </div>
           </div>
         </Container>

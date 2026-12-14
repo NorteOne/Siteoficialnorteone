@@ -11,7 +11,7 @@ import "./editorial.css";
 
 const title = "Na prática: retrabalho em pedidos e orçamentos";
 const description =
-  "Estime quanto tempo sua empresa dedica à redigitação de pedidos. Conheça um cenário ilustrativo e veja como diagnosticar o processo antes de investir.";
+  "Estime o custo da redigitação de pedidos. Entenda quando ajustar processos, automatizar, integrar sistemas ou desenvolver software pode fazer sentido.";
 
 export const metadata: Metadata = {
   title,
@@ -56,7 +56,7 @@ const diagnosis = [
 const decisions = [
   { when: "Dados se perdem na passagem", action: "Padronize o registro, os campos e a responsabilidade pela conferência." },
   { when: "A ferramenta atual já tem o recurso", action: "Configure uma importação, uma regra de validação ou um fluxo já disponível." },
-  { when: "A cópia persiste entre sistemas", action: "Compare o custo da integração com o esforço medido. Uma solução nova só entra se as opções anteriores não resolverem." },
+  { when: "A cópia persiste entre sistemas ou etapas", action: "Compare o custo de integrar ou automatizar com o esforço medido. Se ainda faltar uma regra central, avalie software sob medida." },
 ];
 
 const mobilePhotoSizes = "calc(100vw - 40px)";
@@ -182,7 +182,7 @@ export default function NaPraticaPage() {
         <section aria-labelledby="intervencao-pedido-titulo" className="practice-decision">
           <Container>
             <p className="practice-kicker">Alternativas</p>
-            <h2 id="intervencao-pedido-titulo" className="practice-display">A intervenção depende do que você encontrar.</h2>
+            <h2 id="intervencao-pedido-titulo" className="practice-display">Transforme a estimativa em uma decisão de investimento.</h2>
             <dl>
               {decisions.map(({ when, action }) => (
                 <div key={when}><dt>{when}</dt><dd className="practice-note">{action}</dd></div>
@@ -194,9 +194,9 @@ export default function NaPraticaPage() {
                 data-measurement="calculator-contact"
                 className="inline-flex min-h-11 items-center gap-3 rounded-[4px] border border-cobre bg-cobre px-5 py-2.5 text-sm font-semibold text-azul-noturno transition-colors hover:border-cobre-claro hover:bg-cobre-claro focus-visible:outline-cobre-claro"
               >
-                Avaliar o retrabalho <ArrowRight className="shrink-0" aria-hidden="true" size={16} />
+                Avaliar opções para a minha empresa <ArrowRight className="shrink-0" aria-hidden="true" size={16} />
               </Link>
-              <p className="practice-note">Descreva em qual passagem os dados são repetidos e quanto tempo você estimou para essa etapa.</p>
+              <p className="practice-note">Conte onde os dados são repetidos. Podemos avaliar uma integração, uma automação ou um sistema sob medida, sem tratar o custo estimado como economia garantida.</p>
             </div>
           </Container>
         </section>

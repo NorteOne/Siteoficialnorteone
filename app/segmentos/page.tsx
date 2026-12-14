@@ -10,9 +10,9 @@ import { siteConfig } from "@/lib/site-config";
 import "./contextos.css";
 import "./cinematic-contextos.css";
 
-const pageTitle = "Contextos operacionais em que podemos ajudar";
+const pageTitle = "Tecnologia aplicada a diferentes operações";
 const pageDescription =
-  "Conheça situações em que a Norte One pode ajudar empresas: atendimento fragmentado, processos manuais, ferramentas desconectadas e operação dependente de pessoas.";
+  "Veja aplicações possíveis de software, automação, integração e dados em comércio, saúde, logística, agronegócio, indústria, serviços e gestão.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -39,43 +39,43 @@ const scenes = {
     name: "Gestão",
     flow: "Solicitação → regra → decisão",
     title: "O que fica parado quando o dono não está?",
-    detail: "Se compras, exceções e descontos exigem a mesma aprovação, a equipe espera até para decidir o que é rotina. Revise uma semana de aprovações e separe as decisões que podem ter regra clara das que precisam da direção.",
+    detail: "Se até descontos de rotina aguardam o dono, a equipe perde autonomia. Um fluxo com regras de aprovação e indicadores de espera ajuda a separar decisões delegáveis das que precisam da direção.",
   },
   comercio: {
     name: "Comércio",
     flow: "Venda → reposição → compra",
     title: "O dinheiro está na prateleira certa?",
-    detail: "Um item muito procurado falta enquanto outros ficam meses na prateleira. Compare giro, faltas e prazo de reposição de uma família de produtos antes de reforçar o estoque ou mudar a regra de compra.",
+    detail: "Enquanto um item procurado falta, outros ficam parados. Integrar vendas e estoque ajuda a decidir o que repor; conectar orçamentos ao CRM facilita acompanhar propostas ainda abertas.",
   },
   financeiro: {
     name: "Serviços",
     flow: "Serviço concluído → revisão → renovação",
     title: "A entrega terminou. O relacionamento não.",
-    detail: "Uma empresa de manutenção pode concluir um serviço sem registrar quando o equipamento precisará de revisão. A ordem encerrada é um bom lugar para registrar a próxima ação e combinar o contato com o cliente, sem depender da memória de quem fez a visita.",
+    detail: "Uma manutenção pode terminar sem que a próxima revisão seja registrada. Conectar a ordem de serviço ao CRM permite lembrar retornos e propostas, em vez de depender da memória de quem fez a visita.",
   },
   saude: {
     name: "Saúde",
     flow: "Orientação → acompanhamento → retorno",
     title: "O retorno orientado chegou à agenda?",
-    detail: "A consulta termina, mas a orientação de retorno pode não chegar à recepção. Separe a decisão clínica do acompanhamento administrativo e defina quem acompanha os retornos pendentes, com acesso apenas às informações necessárias.",
+    detail: "A orientação de retorno nem sempre chega à recepção. Integrar atendimento, agenda e lembretes ajuda a confirmar ou reagendar consultas, preservando a decisão clínica e o acesso mínimo aos dados.",
   },
   logistica: {
     name: "Logística",
     flow: "Separação → consolidação → saída",
-    title: "A rota fez duas viagens quando bastava uma.",
-    detail: "Cargas incompletas podem multiplicar saídas e encarecer o frete, mas consolidar tudo também pode atrasar entregas. Compare ocupação, distância e prazo por rota para decidir quando agrupar e quando despachar.",
+    title: "Quando duas viagens poderiam virar uma?",
+    detail: "Cargas incompletas encarecem o frete; esperar demais pode atrasar entregas. Integrar pedidos e expedição ajuda a rastrear volumes e comparar capacidade e prazo antes de decidir o despacho.",
   },
   agro: {
     name: "Agronegócio",
     flow: "Aplicação → talhão → custo",
     title: "O custo por talhão some na média.",
-    detail: "O total de insumos pode estar correto e ainda esconder onde o consumo destoou do plano. Registre a aplicação por talhão, com a unidade de medida e a data, para comparar áreas e investigar desvios antes da próxima compra.",
+    detail: "O total de insumos pode esconder onde o consumo saiu do plano. Integrar registros de campo e compras permite comparar custo por talhão e investigar desvios antes de repor insumos.",
   },
   industria: {
     name: "Indústria",
     flow: "Insumo → lote → liberação",
     title: "Quanto tempo leva para rastrear um lote?",
-    detail: "Quando um lote fica retido por uma divergência, buscar a origem em etiquetas e registros separados prolonga a parada. Meça o tempo de rastreio antes de rever como insumo, ordem e liberação são associados.",
+    detail: "Buscar a origem de um lote em registros dispersos prolonga a parada. Conectar insumos, ordens e liberações melhora o rastreio e permite medir o tempo de resposta a divergências.",
   },
 } as const;
 
@@ -126,7 +126,7 @@ export default function SegmentosPage() {
               <p className="ctx-label">Contexto, não categoria</p>
               <h2 id="variacoes-heading" tabIndex={-1} className="ctx-display">Da decisão ao atendimento.</h2>
             </div>
-            <p className="ctx-lead">Os cenários e as imagens são ilustrativos. Use os exemplos para reconhecer situações semelhantes na sua empresa.</p>
+            <p className="ctx-lead">Os cenários e as imagens são ilustrativos. Em cada exemplo, veja onde uma aplicação tecnológica pode ajudar e o que precisa ser avaliado.</p>
           </header>
 
           <article className="ctx-management" aria-labelledby="contexto-gestao">

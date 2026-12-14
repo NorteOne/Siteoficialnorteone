@@ -54,7 +54,13 @@ function newSubmissionId(): string {
   return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
 }
 
-export function ContactForm() {
+export function ContactForm({
+  suggestedChallenge,
+  submitLabel = "Enviar minha solicitação",
+}: {
+  suggestedChallenge?: string;
+  submitLabel?: string;
+} = {}) {
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -366,6 +372,20 @@ export function ContactForm() {
               value={values.challenge}
               onChange={(event) => updateValue("challenge", event.target.value)}
             />
+            {suggestedChallenge && values.challenge.length === 0 ? (
+              <button
+                type="button"
+                data-contact-suggestion
+                disabled={status === "loading"}
+                onClick={() => {
+                  if (values.challenge.length !== 0) return;
+                  updateValue("challenge", suggestedChallenge);
+                  requestAnimationFrame(() => document.getElementById(ids.challenge)?.focus());
+                }}
+              >
+                Usar minha escolha como ponto de partida
+              </button>
+            ) : null}
           </FormField>
 
           <div>
@@ -440,7 +460,7 @@ export function ContactForm() {
                 Enviando solicitação...
               </>
             ) : (
-              "Enviar minha solicitação"
+              submitLabel
             )}
           </Button>
         </div>

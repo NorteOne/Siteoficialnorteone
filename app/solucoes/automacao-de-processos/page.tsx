@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 
-const pageTitle = "Automação de processos para reduzir trabalho manual";
+const pageTitle = "Automação de processos e atendimento empresarial";
 const pageDescription =
-  "Libere capacidade da equipe com automação de processos. A Norte One mapeia tarefas repetitivas e implementa fluxos com regras, alertas e controle de exceções.";
+  "A Norte One implementa automação para tarefas administrativas, atendimento, agendamento e acompanhamento comercial, com regras claras e supervisão humana.";
 const pagePath = "/solucoes/automacao-de-processos";
 
 export const metadata: Metadata = {
@@ -37,17 +37,17 @@ const signals = [
   {
     title: "O próximo passo é sempre o mesmo.",
     description:
-      "A regra de encaminhamento é conhecida, mas cada solicitação ainda depende de alguém abrir e mover o registro.",
+      "A regra de encaminhamento é conhecida, mas a equipe ainda precisa abrir cada solicitação e movê-la entre setores.",
   },
   {
     title: "Os picos congestionam o atendimento.",
     description:
-      "Nos períodos de maior demanda, a equipe cuida das confirmações e deixa menos tempo para resolver dúvidas e exceções.",
+      "Nos horários de pico, confirmar agendamentos e responder perguntas repetidas pelo WhatsApp deixa menos tempo para situações que exigem atenção.",
   },
   {
     title: "O retorno depende da memória.",
     description:
-      "O retorno combinado no pós-venda fica na conversa de quem atendeu, sem data ou responsável visível para a equipe.",
+      "A proposta enviada ou o retorno de pós-venda fica na conversa de quem atendeu, sem data ou responsável visível para a equipe.",
   },
   {
     title: "A fila não tem aviso de atraso.",
@@ -118,7 +118,7 @@ export default function AutomacaoDeProcessosPage() {
         eyebrow="Automação de processos"
         breadcrumb="Automação"
         title="Automatize o que se repete. Preserve o julgamento."
-        description="Confirmações, encaminhamentos e retornos tiram tempo de quem deveria atender. Medimos frequência, duração e exceções para decidir o que pode avançar sem intervenção humana."
+        description="Projetamos fluxos para encaminhar solicitações, confirmar agendamentos e acompanhar propostas. A equipe mantém o controle das decisões e dos casos fora do padrão."
         decisionTitle="Onde a rotina muda"
         decisions={[
           ["Entrada", "Receber a solicitação uma vez, com dados suficientes para encaminhar."],
@@ -173,7 +173,7 @@ export default function AutomacaoDeProcessosPage() {
               </h2>
             </div>
             <p className="type-lead max-w-[31rem] self-end text-azul-nevoa/80 lg:col-span-4 lg:col-start-9">
-              Comece com um fluxo pequeno. Registre o que deve acontecer, quando interromper e quem assume os casos fora do padrão.
+              Testamos um fluxo com regras claras antes de ampliar. Comparamos tempo de resposta, pendências e exceções para decidir se a mudança vale a pena.
             </p>
           </div>
 
@@ -239,7 +239,7 @@ export default function AutomacaoDeProcessosPage() {
           <div className="mt-16 grid pt-10 lg:grid-cols-12 lg:gap-x-8">
             <h2 className="type-item-title text-grafite lg:col-span-4">Automação não é sinônimo de IA.</h2>
             <div className="mt-5 max-w-[44rem] text-base leading-7 text-grafite/70 lg:col-span-7 lg:col-start-6 lg:mt-0">
-              <p>Automação executa um fluxo definido. IA pode apoiar tarefas como classificar ou resumir informações, desde que existam limites, dados confiáveis, tolerância ao erro e revisão humana.</p>
+              <p>Regras cuidam de ações previsíveis, como lembretes e encaminhamentos. Quando há dados adequados e a intenção varia, um agente de IA pode classificar ou resumir mensagens. Em caso de dúvida, o fluxo encaminha a conversa à equipe para revisão.</p>
             </div>
           </div>
         </Container>
@@ -252,8 +252,8 @@ export default function AutomacaoDeProcessosPage() {
               <p className="text-xs font-semibold uppercase text-cobre-ink sm:text-sm">Situação hipotética</p>
               <h2 id="exemplo-heading" className="type-section-title mt-5 text-grafite">Um cancelamento pode virar um horário ocioso.</h2>
               <div className="mt-5 text-base leading-7 text-grafite/80">
-              <p>Uma empresa de serviços tem horários marcados via WhatsApp. Quando alguém cancela, a equipe precisa encontrar a primeira pessoa da lista de espera e confirmar se ainda pode comparecer.</p>
-              <p className="mt-5">A equipe pode testar lembretes de confirmação e avisos à lista de espera, mantendo o encaixe sob controle humano. Para avaliar, compare cancelamentos sem reposição e tempo de atendimento antes e depois. Se a dificuldade for conciliar os registros, veja <Link href="/solucoes/integracoes" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando integrar sistemas faz sentido</Link>.</p>
+              <p>Antes: uma empresa de serviços confirma horários pelo WhatsApp. Quando alguém cancela, a equipe procura manualmente um encaixe na lista de espera.</p>
+              <p className="mt-5">Depois, em um piloto: lembretes e avisos seguem regras definidas. A equipe confirma o encaixe e resolve exceções. Compare horários sem reposição e tempo de atendimento. Se o gargalo estiver na passagem de dados, veja <Link href="/solucoes/integracoes" className="font-semibold text-azul-profundo underline decoration-cobre/50 underline-offset-4 hover:decoration-cobre">quando integrar sistemas faz sentido</Link>.</p>
               </div>
             </div>
             <div className="min-w-0 lg:col-span-6"><OperationalFigure kind="automation" /></div>
@@ -270,7 +270,7 @@ export default function AutomacaoDeProcessosPage() {
           <div className="mt-8 grid sm:mt-12 lg:grid-cols-12 lg:gap-x-8">
             <p className="type-lead max-w-[40rem] text-grafite/70 lg:col-span-6">Traga uma tarefa, a frequência e uma exceção comum. Assim, dá para avaliar o que vale automatizar e o que precisa ficar com a equipe.</p>
             <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:flex lg:justify-end">
-              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_automation_click">Avaliar uma rotina repetitiva</Button>
+              <Button href="/contato" size="lg" variant="primary" className="w-full min-[375px]:w-auto" data-event="cta_automation_click">Conversar sobre automação</Button>
             </div>
           </div>
         </Container>
